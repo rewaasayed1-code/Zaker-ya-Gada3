@@ -193,7 +193,7 @@ case'tab':S.tab=v;break;
 case'theme':{const h=document.documentElement,dk=h.dataset.theme?h.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;h.dataset.theme=dk?'light':'dark';Object.values(W).forEach(x=>x&&(x.w.document.documentElement.dataset.theme=h.dataset.theme));r=false;break}
 case'pip':pip(v);r=false;break;
 case'mode':S.mode=v;fresh();say();break;
-case'go':if(T.done)fresh();if(T.run){T.run=false}else{T.run=true;T.end=Date.now()+T.left*1000;T.last=Date.now();try{ac=ac||new AudioContext()}catch(x){}}say();break;
+case'go':if(T.done)fresh();if(T.run){T.run=false}else{T.run=true;T.end=Date.now()+T.left*1000;T.last=Date.now();try{ac=ac||new AudioContext()}catch(x){}tik()}say();break;
 case'skip':next(false);r=false;break;
 case'rst':fresh();say();break;
 case'bit':S.d[D.l]=(S.d[D.l]||0)^1<<D.b;break;
