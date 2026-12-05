@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>رحلة المذاكرة</title>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1220"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="المذاكرة"><link rel="manifest" id="mf"><link rel="apple-touch-icon" id="ai"><title>رحلة المذاكرة</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6fb;--cd:#fff;--c2:#eaeff8;--tx:#1b2333;--mu:#69758f;--ac:#000;--at:#fff;--ac2:#6366f1;--ok:#000;--bd:#dbe2ef;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -81,11 +82,14 @@ header{flex-wrap:wrap}
 .sq.d{background:#b58863}.sq.s{outline:3px solid var(--ac2);outline-offset:-3px}.sq.l{box-shadow:inset 0 0 0 100px rgba(246,226,122,.45)}
 .sq.h::after{content:'';width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.55);position:absolute}
 .pw{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 0 3px #000}.pb{color:#1b1b1b;text-shadow:0 0 1px #fff}
+.sq.k{box-shadow:inset 0 0 0 100px rgba(239,68,68,.55)}
 body.mini{padding:10px}
 body.mini .pn{margin:0;border:0}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}.ov.on{display:flex}.ov .pn{max-width:420px;margin:0}.ov p{line-height:1.8}
 </style></head><body>
-<header><h1>🤖 رحلة <span>المذاكرة</span></h1><button data-act="pip" data-v="t">⏱ المؤقت فوق الشاشة</button><button data-act="pip" data-v="k">✅ المهام فوق الشاشة</button><button data-act="chr">👧👦 الشخصية</button><button data-act="theme">🌓</button></header>
+<header><h1>🤖 رحلة <span>المذاكرة</span></h1><button data-act="pip" data-v="t">⏱ المؤقت فوق الشاشة</button><button data-act="pip" data-v="k">✅ المهام فوق الشاشة</button><button data-act="ins">📲 ثبّت</button><button data-act="chr">👧👦 الشخصية</button><button data-act="theme">🌓</button></header>
 <nav id="nav"></nav><div id="app"></div><div id="ft">مهندسين ملوك الجدعنه 👑<small>Under the supervision of Rewaa</small></div><div id="toast"></div>
+<div id="ins" class="ov"><div class="pn"><b>📲 تثبيت التطبيق على الموبايل</b><div id="inb"></div><div class="bt"><button data-act="insx">تمام</button></div></div></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
@@ -93,7 +97,7 @@ const C=[];
 const STEPS=[['🎧','سماع'],['📝','تدوين'],['🧩','حل'],['🔁','مراجعة']];
 let S={d:{},pr:{},ex:{},log:{},pl:{},tk:[],ck:{},lk:{},nm:{},cc:[],ch:'g',act:'',tab:'c',mode:'daily',open:{}};
 try{Object.assign(S,JSON.parse(localStorage.getItem('sj1')||'{}'))}catch(e){}
-const save=()=>{try{localStorage.setItem('sj1',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('sj1',JSON.stringify(Object.assign(S,{tm:{mode:S.mode,ph:T.ph,left:T.left,run:T.run,end:T.end,last:T.last,done:T.done}})))}catch(e){}};
 S.cc=S.cc||[];S.cc.forEach(c=>C.push(c));
 const L=c=>[...(S.nm[c.id]||c.t),...(S.ex[c.id]||[])];
 const lesson=id=>{const[a,b]=id.split(':'),c=C.find(x=>x.id==a);return c&&L(c)[b]!=null?{c,name:L(c)[b]}:null};
@@ -125,7 +129,7 @@ function panel(){const p=P()[T.ph],a=lesson(S.act);
 return `<div class="pn"><div class="modes">${Object.keys(M).map(k=>`<button class="${k==S.mode?'on':''}" data-act="mode" data-v="${k}">${M[k].n}</button>`).join('')}</div>${S.mode=='free'?`<div class="add" style="justify-content:center"><input class="cm" type="number" min="1" max="600" value="${S.cm||45}" style="flex:0 0 90px"><button data-act="cm">⏲ ضبط الدقايق</button></div>`:''}${bot(mood())}
 <div class="rw"><svg class="ring" viewBox="0 0 120 120"><circle class="r0" cx="60" cy="60" r="54"/><circle class="rg" cx="60" cy="60" r="54" stroke-dasharray="339.3" stroke-dashoffset="${off()}"/></svg><div class="ct"><b class="tm">${fmt(T.left)}</b><span class="ph">${p[0]} · ${T.ph+1}/${P().length}</span></div></div>
 <div class="msg">${MSG}</div>
-<div class="bt"><button class="big" data-act="go">${T.run?'⏸ وقّف':T.done?'↺ من الأول':'▶ ابدأ'}</button><button data-act="skip" title="المرحلة اللي بعدها">⏭</button><button data-act="rst" title="ريست">↺</button></div>
+<div class="bt"><button class="big" data-act="go">${T.run?'⏸ وقّف':T.done?'↺ من الأول':'▶ ابدأ'}</button><button data-act="skip" title="المرحلة اللي بعدها">⏭</button><button data-act="rst" title="ريست">↺</button></div>${T.run?`<div class="bt" style="margin-top:8px;flex-wrap:wrap"><button data-act="lock">${LA?'🔒 وضع القفل شغّال — دوسي لإيقافه':'🔒 وضع القفل (المؤقت يكمل والشاشة مقفولة)'}</button><button data-act="ics">🔔 منبه تقويم</button></div>`:''}
 <div class="lt">📖 ${a?esc(a.c.n)+' · '+esc(a.name):'اختار حلقة من تبويب المواد'}</div>${a?`<div class="ck">${chips(S.act)}</div>`:''}
 </div>`}
 function tasks(){return `<div class="pn"><div class="lt">✅ مهام اليوم</div>${S.tk.map((t,i)=>`<label class="tr"><input type="checkbox" data-act="tk" data-i="${i}" ${t.d?'checked':''} style="flex:0"><span class="${t.d?'dn':''}">${esc(t.t)}</span><button data-act="tkd" data-i="${i}">✕</button></label>`).join('')}
@@ -147,23 +151,69 @@ return `<div class="grid"><div class="k"><b>${mins(t)}</b><small>دقيقة ال
 const PV={p:100,n:320,b:330,r:500,q:900,k:20000},GL={k:'\u265A\uFE0E',q:'\u265B\uFE0E',r:'\u265C\uFE0E',b:'\u265D\uFE0E',n:'\u265E\uFE0E',p:'\u265F\uFE0E'};
 const DR={n:[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],k:[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]],b:[[1,1],[1,-1],[-1,1],[-1,-1]],r:[[0,1],[1,0],[0,-1],[-1,0]]};DR.q=DR.k;
 const isW=p=>p!='.'&&p<'a';
-function gen(b,w){const m=[];for(let i=0;i<64;i++){const p=b[i];if(p=='.'||isW(p)!=w)continue;const r=i>>3,c=i&7,t=p.toLowerCase();
-if(t=='p'){const d=w?-1:1,f=(r+d)*8+c;if(r+d>=0&&r+d<8&&b[f]=='.'){m.push([i,f]);if(r==(w?6:1)&&b[f+d*8]=='.')m.push([i,f+d*8])}for(const dc of[-1,1]){const c2=c+dc;if(c2<0||c2>7||r+d<0||r+d>7)continue;const q=b[(r+d)*8+c2];if(q!='.'&&isW(q)!=w)m.push([i,(r+d)*8+c2])}}
-else{const ray='brq'.includes(t);for(const[dr,dc]of DR[t]){let r2=r+dr,c2=c+dc;while(r2>=0&&r2<8&&c2>=0&&c2<8){const q=b[r2*8+c2];if(q=='.')m.push([i,r2*8+c2]);else{if(isW(q)!=w)m.push([i,r2*8+c2]);break}if(!ray)break;r2+=dr;c2+=dc}}}}return m}
-function ap(b,[f,t]){const n=b.slice(),p=n[f];n[t]=p;n[f]='.';if(p=='P'&&t<8)n[t]='Q';if(p=='p'&&t>55)n[t]='q';return n}
-const chk=(b,w)=>{const k=b.indexOf(w?'K':'k');return k<0||gen(b,!w).some(m=>m[1]==k)};
-const lg=(b,w)=>gen(b,w).filter(m=>!chk(ap(b,m),w));
-function ev(b){let s=0;for(let i=0;i<64;i++){const p=b[i];if(p=='.')continue;const t=p.toLowerCase(),r=i>>3,c=i&7;let v=PV[t]+(3.5-Math.abs(3.5-c)+3.5-Math.abs(3.5-r))*(t=='k'?0:3);if(t=='p')v+=(isW(p)?7-r:r)*5;s+=isW(p)?-v:v}return s}
-function sr(b,w,d){if(!d)return ev(b);let best=w?1e9:-1e9;for(const m of gen(b,w)){const s=sr(ap(b,m),!w,d-1);if(w?s<best:s>best)best=s}return Math.abs(best)==1e9?0:best}
-let G;function newG(){G={b:'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR'.split(''),sel:-1,t:1,over:0,last:null,msg:'دورك — الأبيض معاك ♟️'}}newG();
-function fin(){const w=G.t==1,n=lg(G.b,w).length,c=chk(G.b,w);if(!n){G.over=1;G.msg=c?(w?'كش مات! الروبوتة كسبت 🤖 يلا نرجع للمذاكرة':'كش مات! كسبتها يا هندسة 🏆'):'تعادل (Stalemate) 🤝'}else G.msg=c?(w?'كش! احمي الملك 😱':'كش على الروبوتة 😈'):(w?'دورك ♟️':'الروبوتة بتفكر… ☕')}
-function aiMove(){const ms=lg(G.b,false);if(!ms.length)return;let best=-1e9,bm=ms[0];for(const m of ms){const s=sr(ap(G.b,m),true,2)+Math.random()*8;if(s>best){best=s;bm=m}}G.b=ap(G.b,bm);G.last=bm;G.t=1;fin();render()}
-function chessClick(i){if(G.over||G.t!=1)return;const p=G.b[i];if(G.sel>=0){const mv=lg(G.b,true).find(m=>m[0]==G.sel&&m[1]==i);if(mv){G.b=ap(G.b,mv);G.sel=-1;G.last=mv;G.t=0;fin();render();if(!G.over)setTimeout(aiMove,350);return}}G.sel=isW(p)?i:-1;render()}
-function chess(){const hl=G.sel>=0?lg(G.b,true).filter(m=>m[0]==G.sel).map(m=>m[1]):[];
-return `<div class="pn"><div class="lt">♟ شطرنج وقت الراحة</div><div class="msg">${G.msg}</div><div class="bd">${G.b.map((p,i)=>`<div class="sq${((i>>3)+(i&7))&1?' d':''}${G.sel==i?' s':''}${hl.includes(i)?' h':''}${G.last&&G.last[1]==i?' l':''}" data-act="sq" data-i="${i}">${p=='.'?'':`<span class="${isW(p)?'pw':'pb'}">${GL[p.toLowerCase()]}</span>`}</div>`).join('')}</div><div class="bt"><button data-act="cn">🔄 لعبة جديدة</button></div></div>`}
+function att(b,sq,w){const r=sq>>3,c=sq&7,pr=w?r+1:r-1;
+if(pr>=0&&pr<8)for(const dc of[-1,1]){const c2=c+dc;if(c2>=0&&c2<8&&b[pr*8+c2]==(w?'P':'p'))return true}
+for(const[dr,dc]of DR.n){const r2=r+dr,c2=c+dc;if(r2>=0&&r2<8&&c2>=0&&c2<8&&b[r2*8+c2]==(w?'N':'n'))return true}
+for(const[dr,dc]of DR.k){const r2=r+dr,c2=c+dc;if(r2>=0&&r2<8&&c2>=0&&c2<8&&b[r2*8+c2]==(w?'K':'k'))return true}
+for(const[ds,pcs]of[[DR.b,w?'BQ':'bq'],[DR.r,w?'RQ':'rq']])for(const[dr,dc]of ds){let r2=r+dr,c2=c+dc;while(r2>=0&&r2<8&&c2>=0&&c2<8){const q=b[r2*8+c2];if(q!='.'){if(pcs.includes(q))return true;break}r2+=dr;c2+=dc}}
+return false}
+function gen(P){const b=P.b,w=P.w,m=[];for(let i=0;i<64;i++){const p=b[i];if(p=='.'||isW(p)!=w)continue;const r=i>>3,c=i&7,t=p.toLowerCase();
+if(t=='p'){const d=w?-1:1,r2=r+d,last=w?0:7,add=(to,fl)=>{if(r2==last)for(const q of'qrbn')m.push([i,to,q,0]);else m.push([i,to,0,fl||0])};
+if(b[r2*8+c]=='.'){add(r2*8+c);if(r==(w?6:1)&&b[(r+2*d)*8+c]=='.')m.push([i,(r+2*d)*8+c,0,0])}
+for(const dc of[-1,1]){const c2=c+dc;if(c2<0||c2>7)continue;const to=r2*8+c2,q=b[to];if(q!='.'){if(isW(q)!=w)add(to)}else if(to==P.ep)add(to,1)}}
+else{const ray='brq'.includes(t);for(const[dr,dc]of DR[t]){let r2=r+dr,c2=c+dc;while(r2>=0&&r2<8&&c2>=0&&c2<8){const q=b[r2*8+c2];if(q=='.')m.push([i,r2*8+c2,0,0]);else{if(isW(q)!=w)m.push([i,r2*8+c2,0,0]);break}if(!ray)break;r2+=dr;c2+=dc}}
+if(t=='k'&&i==(w?60:4)){const rk=w?'R':'r',row=w?56:0;if(P.c.includes(w?'K':'k')&&b[i+1]=='.'&&b[i+2]=='.'&&b[row+7]==rk)m.push([i,i+2,0,2]);if(P.c.includes(w?'Q':'q')&&b[i-1]=='.'&&b[i-2]=='.'&&b[i-3]=='.'&&b[row]==rk)m.push([i,i-2,0,2])}}}
+return m}
+function ap(P,m){const b=P.b.slice(),f=m[0],t=m[1],pr=m[2],fl=m[3],p=b[f],w=isW(p);let c=P.c,ep=-1,hm=P.hm+1;
+if(b[t]!='.'||p=='P'||p=='p')hm=0;
+b[t]=p;b[f]='.';
+if(fl==1)b[w?t+8:t-8]='.';
+if(fl==2){if(t>f){b[t-1]=b[t+1];b[t+1]='.'}else{b[t+1]=b[t-2];b[t-2]='.'}}
+if(pr)b[t]=w?pr.toUpperCase():pr;
+if((p=='P'||p=='p')&&Math.abs(t-f)==16)ep=(f+t)/2;
+if(p=='K')c=c.replace(/[KQ]/g,'');if(p=='k')c=c.replace(/[kq]/g,'');
+for(const s of[f,t]){if(s==63)c=c.replace('K','');if(s==56)c=c.replace('Q','');if(s==7)c=c.replace('k','');if(s==0)c=c.replace('q','')}
+return{b,w:!P.w,c,ep,hm}}
+const chk=(b,w)=>{const k=b.indexOf(w?'K':'k');return k<0||att(b,k,!w)};
+function lg(P){const w=P.w;return gen(P).filter(m=>{if(m[3]==2&&(att(P.b,m[0],!w)||att(P.b,(m[0]+m[1])/2,!w)))return false;return!chk(ap(P,m).b,w)})}
+function evw(b){let np=0;for(let i=0;i<64;i++){const p=b[i];if(p!='.'){const t=p.toLowerCase();if(t!='p'&&t!='k')np+=PV[t]}}
+const eg=np<2600;let s=0;
+for(let i=0;i<64;i++){const p=b[i];if(p=='.')continue;const t=p.toLowerCase(),w=isW(p),r=i>>3,c=i&7,rr=w?7-r:r,cen=7-Math.abs(c-3.5)-Math.abs(r-3.5);let v=PV[t];
+if(t=='p')v+=rr*6+(rr>=1&&rr<=4?cen*2:0)+(eg?rr*rr*2:0);
+else if(t=='n')v+=cen*6;else if(t=='b')v+=cen*3;else if(t=='q')v+=cen;else if(t=='r')v+=rr==6?15:0;
+else if(t=='k')v+=eg?cen*6:(rr==0?20:-rr*12)+(c<3||c>5?8:0);
+s+=w?v:-v}return s}
+let ND=0,DL=0;
+const ordr=(b,ms)=>ms.map(m=>[b[m[1]]!='.'?1000+10*PV[b[m[1]].toLowerCase()]-PV[b[m[0]].toLowerCase()]/10:(m[2]?900:0),m]).sort((x,y)=>y[0]-x[0]).map(x=>x[1]);
+function qs(P,a,be,q){if((++ND&1023)==0&&Date.now()>DL)throw 0;let s=(P.w?1:-1)*evw(P.b);if(s>=be)return be;if(s>a)a=s;if(q>5)return a;
+for(const m of ordr(P.b,gen(P).filter(x=>P.b[x[1]]!='.'))){if(P.b[m[1]].toLowerCase()=='k')return 1e6;const v=-qs(ap(P,m),-be,-a,q+1);if(v>=be)return be;if(v>a)a=v}return a}
+function ab(P,d,a,be){if((++ND&1023)==0&&Date.now()>DL)throw 0;if(d<=0)return qs(P,a,be,0);
+for(const m of ordr(P.b,gen(P))){if(P.b[m[1]].toLowerCase()=='k')return 1e6+d;const v=-ab(ap(P,m),d-1,-be,-a);if(v>=be)return be;if(v>a)a=v}return a}
+function pick(P,ms){ms=ms||lg(P);if(!ms.length)return null;DL=Date.now()+1500;ND=0;let bm=ms[0];
+for(let d=1;d<=6;d++){let al=-1e9,cb=null;try{for(const m of ordr(P.b,ms).sort((x,y)=>(y==bm)-(x==bm))){const v=-ab(ap(P,m),d-1,-1e9,-al)+Math.random()*3;if(v>al){al=v;cb=m}}}catch(e){break}if(cb)bm=cb;if(Math.abs(al)>9e5)break}return bm}
+const SQ0='rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR';
+let G;function newG(){G={P:{b:SQ0.split(''),w:true,c:'KQkq',ep:-1,hm:0},sel:-1,over:0,last:null,pm:null,h:{},msg:'دورك — الأبيض معاك ♟️'};rec()}
+const key=P=>P.b.join('')+(P.w?1:0)+P.c+P.ep;
+function rec(){const k=key(G.P);return G.h[k]=(G.h[k]||0)+1}
+function insuf(b){const o=b.filter(p=>p!='.'&&p.toLowerCase()!='k');return o.length==0||(o.length==1&&'nb'.includes(o[0].toLowerCase()))}
+function fin(){const P=G.P,n=lg(P).length,c=chk(P.b,P.w),rp=rec();
+if(!n){G.over=1;G.msg=c?(P.w?'كش مات! الروبوتة كسبت 🤖 يلا نرجع للمذاكرة':'كش مات! كسبتها يا هندسة 🏆'):'تعادل — Stalemate 🤝'}
+else if(insuf(P.b)){G.over=1;G.msg='تعادل — مفيش قطع كفاية للكش مات 🤝'}
+else if(P.hm>=100){G.over=1;G.msg='تعادل — قاعدة الخمسين حركة 🤝'}
+else if(rp>=3){G.over=1;G.msg='تعادل — تكرار نفس الوضع 3 مرات 🤝'}
+else G.msg=c?(P.w?'كش! احمي الملك 😱':'كش على الروبوتة 😈'):(P.w?'دورك ♟️':'الروبوتة بتفكر… ☕')}
+function play(m){G.P=ap(G.P,m);G.sel=-1;G.pm=null;G.last=[m[0],m[1]];fin();render();if(!G.over&&!G.P.w)setTimeout(aiMove,350)}
+function aiMove(){const m=pick(G.P);if(!m)return;G.P=ap(G.P,m);G.last=[m[0],m[1]];fin();render()}
+function chessClick(i){if(G.over||!G.P.w||G.pm)return;const p=G.P.b[i];
+if(G.sel>=0){const ms=lg(G.P).filter(m=>m[0]==G.sel&&m[1]==i);if(ms.length==1){play(ms[0]);return}if(ms.length>1){G.pm=ms;render();return}}
+G.sel=isW(p)?i:-1;render()}
+function chessPromo(q){const m=G.pm&&G.pm.find(x=>x[2]==q);if(m)play(m)}
+function chess(){const P=G.P,hl=G.sel>=0?lg(P).filter(m=>m[0]==G.sel).map(m=>m[1]):[],kc=chk(P.b,P.w)?P.b.indexOf(P.w?'K':'k'):-1;
+return `<div class="pn"><div class="lt">♟ شطرنج وقت الراحة</div><div class="msg">${G.msg}</div><div class="bd">${P.b.map((p,i)=>`<div class="sq${((i>>3)+(i&7))&1?' d':''}${G.sel==i?' s':''}${hl.includes(i)?' h':''}${G.last&&(G.last[0]==i||G.last[1]==i)?' l':''}${kc==i?' k':''}" data-act="sq" data-i="${i}">${p=='.'?'':`<span class="${isW(p)?'pw':'pb'}">${GL[p.toLowerCase()]}</span>`}</div>`).join('')}</div>${G.pm?`<div class="msg">اختاري القطعة اللي هيتحول لها البيدق:</div><div class="bt">${['q','r','b','n'].map(q=>`<button data-act="pq" data-q="${q}" style="font-size:26px">${GL[q]}</button>`).join('')}</div>`:''}<div class="bt"><button data-act="cn">🔄 لعبة جديدة</button></div></div>`}
+newG();
 function render(){const T2={t:'⏱ المذاكرة',c:'📚 المواد',x:'♟ شطرنج',s:'📊 تقدّمي'};
 $('#nav').innerHTML=Object.keys(T2).map(k=>`<button class="${S.tab==k?'on':''}" data-act="tab" data-v="${k}">${T2[k]}</button>`).join('');
-$('#app').innerHTML=S.tab=='t'?panel()+(P()[T.ph][2]==-2?chess():'')+tasks():S.tab=='x'?chess():S.tab=='c'?courses():stats();
+$('#app').innerHTML=S.tab=='t'?panel()+(P()[T.ph][2]==-2?chess():'')+tasks()+water():S.tab=='x'?chess():S.tab=='c'?courses():stats();
 if(W.t)W.t.el.innerHTML=panel();if(W.k)W.k.el.innerHTML=tasks()}
 function upd(){const p=P()[T.ph],docs=[document,...[W.t,W.k].filter(Boolean).map(x=>x.w.document)];docs.forEach(d=>{d.querySelectorAll('.tm').forEach(e=>e.textContent=fmt(T.left));d.querySelectorAll('.rg').forEach(e=>e.style.strokeDashoffset=off());d.querySelectorAll('.msg').forEach(e=>e.textContent=MSG)});document.title=T.run?fmt(T.left)+' · '+p[0]:'رحلة المذاكرة'}
 function tik(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(900,t+.04);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.07)}catch(e){}}
@@ -174,7 +224,7 @@ const ns=ac.createBufferSource(),ng=ac.createGain();ns.buffer=nb;ng.gain.value=.
 let ac;function beep(){try{ac=ac||new AudioContext();[660,880,1100].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+i*.18);o.stop(ac.currentTime+i*.18+.15)})}catch(e){}}
 function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';const v=speechSynthesis.getVoices().find(x=>x.lang.toLowerCase().startsWith('ar'));if(v)u.voice=v;u.rate=.95;setTimeout(()=>speechSynthesis.speak(u),700)}catch(e){}}
 function next(auto){const p=P()[T.ph];if(auto&&p[2]>=0&&lesson(S.act)){S.d[S.act]=(S.d[S.act]||0)|1<<p[2]}
-if(auto){party()}
+if(auto&&!LA){party()}
 if(T.ph<P().length-1){T.ph++;T.left=P()[T.ph][1]*60;T.end=Date.now()+T.left*1000;T.last=Date.now()}else{T.run=false;T.done=true;T.left=0}
 say();save();render()}
 function tick(){if(!T.run)return;const n=Date.now(),el=Math.floor((n-T.last)/1000);if(el>0){T.last+=el*1000;if(P()[T.ph][2]!=-2){S.log[td()]=(S.log[td()]||0)+el}}
@@ -187,7 +237,7 @@ document.querySelectorAll('style,link[rel=stylesheet]').forEach(n=>w.document.he
 w.document.body.className='mini';const el=w.document.createElement('div');w.document.body.appendChild(el);W[k]={w,el};
 el.addEventListener('click',onc);el.addEventListener('keydown',onk);
 w.addEventListener('pagehide',()=>{W[k]=null});render()}catch(e){if(!fb)return pip(k,1);toast('المتصفح منع النافذة هنا — حمّل الملف وافتحه من جهازك')}}
-function onc(e){const b=e.target.closest('[data-act]');if(!b)return;const D=b.dataset,v=D.v,box=b.closest('.pn')||document;let r=true;
+function onc(e){const b=e.target.closest('[data-act]');if(!b)return;const D=b.dataset,v=D.v,box=b.closest('.pn')||document;let r=true;if(['go','rst','skip','mode'].includes(D.act))lockOff();
 switch(D.act){
 case'tab':S.tab=v;break;
 case'theme':{const h=document.documentElement,dk=h.dataset.theme?h.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;h.dataset.theme=dk?'light':'dark';Object.values(W).forEach(x=>x&&(x.w.document.documentElement.dataset.theme=h.dataset.theme));r=false;break}
@@ -208,9 +258,16 @@ case'cm':{const i=b.parentNode.querySelector('.cm');S.cm=Math.max(1,Math.min(600
 case'all':S.d[D.l]=(S.d[D.l]||0)==15?0:15;break;
 case'ck':S.ck[D.i]=!S.ck[D.i];break;
 case'sq':chessClick(+D.i);r=false;break;
+case'pq':chessPromo(D.q);r=false;break;
 case'cn':newG();break;
 case'exp':{const j=JSON.stringify(S);navigator.clipboard.writeText(j).then(()=>toast('اتنسخت ✅ الصقها في الجهاز التاني'),()=>{$('#bk').value=j;$('#bk').select();toast('انسخ النص يدويًا')});r=false;break}
 case'imp':{try{Object.assign(S,JSON.parse($('#bk').value));toast('اتستورد ✅')}catch(x){toast('البيانات مش صحيحة');r=false}break}
+case'lock':lockToggle();break;
+case'wics':wics();r=false;break;
+case'wnote':wnote();r=false;break;
+case'ins':install();r=false;break;
+case'insx':document.getElementById('ins').classList.remove('on');r=false;break;
+case'ics':ics();r=false;break;
 case'chr':S.ch=S.ch=='b'?'g':'b';say();break;
 case'cadd':{const q=b.closest('.cc'),nm=q.querySelector('.cn').value.trim();if(!nm)break;const ls=q.querySelector('.cl').value.split('\n').map(x=>x.trim()).filter(Boolean),w=Math.max(1,+q.querySelector('.cw').value||4),u=q.querySelector('.cu').value.trim(),c={id:'x'+Date.now(),i:'📗',n:nm,ar:'مادة جديدة',w,wl:w+' أسابيع',s:'اللينك بتاعي',u:/^https?:/i.test(u)?u:(u?'https://'+u:''),t:ls.length?ls:['الدرس 1']};S.cc.push(c);C.push(c);S.open[c.id]=1;break}
 case'cdel':{const k=S.cc.findIndex(x=>x.id==D.c);if(k>=0){S.cc.splice(k,1);C.splice(C.findIndex(x=>x.id==D.c),1)}break}
@@ -220,6 +277,62 @@ case'la':{const i=b.parentNode.querySelector('.li');if(i&&i.value.trim()){(S.ex[
 const on={all:()=>S.d[D.l]==15,bit:()=>S.d[D.l]>>D.b&1,tk:()=>S.tk[D.i]&&S.tk[D.i].d,ck:()=>S.ck[D.i]}[D.act];if(on&&on())tik();
 save();if(r)render()}
 function onk(e){if(e.key=='Enter'&&e.target.classList.contains('ti')){const b=e.target.parentNode.querySelector('[data-act]');b&&b.click()}if(e.key=='Enter'&&e.target.classList.contains('li')){e.target.parentNode.querySelector('[data-act]').click()}}
+function icon(n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),k=n/512;x.fillStyle='#0d1220';x.fillRect(0,0,n,n);
+x.fillStyle='#fff';x.beginPath();x.arc(256*k,290*k,140*k,0,7);x.fill();
+x.fillStyle='#facc15';x.beginPath();x.arc(256*k,230*k,150*k,Math.PI,0);x.fill();x.fillRect(96*k,224*k,320*k,36*k);
+x.fillStyle='#1b2333';x.beginPath();x.arc(210*k,300*k,16*k,0,7);x.arc(302*k,300*k,16*k,0,7);x.fill();
+x.strokeStyle='#1b2333';x.lineWidth=12*k;x.lineCap='round';x.beginPath();x.moveTo(220*k,350*k);x.lineTo(292*k,350*k);x.stroke();return c.toDataURL('image/png')}
+function pwa(){try{document.getElementById('ai').href=icon(180);
+const m={name:'رحلة المذاكرة',short_name:'المذاكرة',lang:'ar',dir:'rtl',display:'standalone',background_color:'#0d1220',theme_color:'#0d1220',start_url:location.href.split('#')[0],scope:location.href.replace(/[^/]*$/,''),icons:[{src:icon(192),sizes:'192x192',type:'image/png'},{src:icon(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
+document.getElementById('mf').href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
+const bt=document.querySelector('[data-act=ins]');if(bt&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone))bt.style.display='none'}catch(e){}}
+let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
+function install(){if(dp){dp.prompt();dp=null;return}const ios=/iphone|ipad|ipod/i.test(navigator.userAgent),
+h=ios?'<p><b>آيفون (Safari):</b><br>1) دوسي زرار المشاركة ⬆️ اللي تحت.<br>2) اختاري <b>Add to Home Screen</b> (إضافة إلى الشاشة الرئيسية).<br>3) دوسي <b>Add</b>.</p><p>لازم تفتحي الرابط من Safari مش من تطبيق تاني.</p>':'<p><b>أندرويد (Chrome):</b><br>1) دوسي النقط الثلاثة ⋮ فوق.<br>2) اختاري <b>Install app</b> أو <b>Add to Home screen</b>.<br>3) دوسي <b>Install</b>.</p><p><b>آيفون:</b> افتحي الرابط من Safari ثم المشاركة ⬆️ ثم Add to Home Screen.</p>';
+document.getElementById('inb').innerHTML=h;document.getElementById('ins').classList.add('on')}
+function restore(){const t=S.tm;if(t&&M[S.mode]&&t.ph<P().length){T={ph:t.ph,left:t.left,run:!!t.run,end:t.end||0,last:t.last||0,done:!!t.done}}}
+function sync(){if(!T.run)return;const now=Date.now();let away=0;
+while(T.run){const p=P()[T.ph],e=Math.min(now,T.end);if(p[2]!=-2){const el=Math.floor((e-T.last)/1000);if(el>0)S.log[td()]=(S.log[td()]||0)+el}
+if(now<T.end){T.left=Math.ceil((T.end-now)/1000);T.last=now;break}
+away=1;if(p[2]>=0&&lesson(S.act))S.d[S.act]=(S.d[S.act]||0)|1<<p[2];
+if(T.ph<P().length-1){T.ph++;T.last=T.end;T.end+=P()[T.ph][1]*60000}else{T.run=false;T.done=true;T.left=0}}
+if(away){say();save();toast(T.done?'الجلسة خلصت وإنتي بعيدة ✅ مبروك!':'عدّى وقت مرحلة وإنتي بعيدة — المؤقت لحق نفسه ⏱')}}
+function ics(){if(!T.run){toast('شغّلي المؤقت الأول');return}
+const z=t=>new Date(t).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Study//AR'];let t=T.end;
+for(let i=T.ph;i<P().length;i++){const p=P()[i];L.push('BEGIN:VEVENT','UID:'+t+'-'+i+'@study','DTSTAMP:'+z(Date.now()),'DTSTART:'+z(t),'DTEND:'+z(t+60000),'SUMMARY:⏱ '+(p[2]==-2?'خلصت الراحة — ارجعي للمذاكرة':'خلصت مرحلة '+p[0].replace(/^\S+\s/,'')+' — سيب أم المذاكرة 🎉'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:المؤقت','TRIGGER:PT0S','END:VALARM','END:VEVENT');if(i+1<P().length)t+=P()[i+1][1]*60000}
+L.push('END:VCALENDAR');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));a.download='study-timer.ics';document.body.appendChild(a);a.click();a.remove();toast('افتحي الملف وأضيفيه للتقويم، والموبايل هينبّهك لما كل مرحلة تخلص 🔔')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save();else{sync();render()}});addEventListener('pagehide',save);
+const WT=()=>Object.assign({f:9,t:21,n:1,on:false},S.wt);
+function wr(){const g=(c,d)=>{const v=parseInt(document.querySelector(c).value);return isNaN(v)?d:v};
+S.wt=Object.assign(WT(),{f:Math.max(0,Math.min(23,g('.wf',9))),t:Math.max(0,Math.min(23,g('.wt',21))),n:Math.max(1,Math.min(12,g('.wn',1)))});save()}
+function water(){const w=WT();return `<div class="pn"><div class="lt">💧 تذكير شرب المية</div>
+<div class="add" style="align-items:center;flex-wrap:wrap"><span>من</span><input class="wf" type="number" min="0" max="23" value="${w.f}" style="flex:0 0 64px"><span>إلى</span><input class="wt" type="number" min="0" max="23" value="${w.t}" style="flex:0 0 64px"><span>كل</span><input class="wn" type="number" min="1" max="12" value="${w.n}" style="flex:0 0 64px"><span>ساعة</span></div>
+<div class="bt" style="margin-top:8px;flex-wrap:wrap"><button data-act="wics">📅 ضيفي التذكير لتقويم الموبايل</button><button data-act="wnote">${w.on?'🔕 وقّفي التنبيه (وأنا فاتحة التطبيق)':'🔔 نبّهيني وأنا فاتحة التطبيق'}</button></div>
+<p class="msg" style="margin-top:8px;font-size:12px;text-align:right">التطبيق نفسه مبيقدرش يبعت إشعار وهو مقفول (ده قيد في المتصفحات)، فالتقويم هو اللي بيعمل التنبيه لأنه شغال في الخلفية. <b>آيفون:</b> افتحي الملف وأضيفي الكل. <b>أندرويد:</b> من اللاب ادخلي calendar.google.com ثم الإعدادات ثم Import واختاري الملف، وهيظهر على الموبايل.</p></div>`}
+function wlines(w,now){const p=x=>String(x).padStart(2,'0'),d=now||new Date(),ds=d.getFullYear()+p(d.getMonth()+1)+p(d.getDate()),st=d.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Study//AR'];
+for(let h=w.f;h<=w.t;h+=w.n)L.push('BEGIN:VEVENT','UID:water-'+h+'@study','DTSTAMP:'+st,'DTSTART:'+ds+'T'+p(h)+'0000','DTEND:'+ds+'T'+p(h)+'1000','RRULE:FREQ=DAILY;COUNT=365','SUMMARY:💧 وقت المية! اشربي كوباية','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:وقت المية','TRIGGER:PT0S','END:VALARM','END:VEVENT');
+L.push('END:VCALENDAR');return L}
+function wics(){wr();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([wlines(WT()).join('\r\n')],{type:'text/calendar'}));a.download='water-reminder.ics';document.body.appendChild(a);a.click();a.remove();toast('افتحي الملف وأضيفيه للتقويم، وهيفكّرك بالمية كل يوم 💧')}
+function wn(){tik();toast('💧 وقت المية! اشربي كوباية');try{new Notification('💧 وقت المية!',{body:'اشربي كوباية مية',icon:icon(192)})}catch(e){}}
+function wnote(){wr();const w=WT();if(w.on){S.wt=Object.assign(w,{on:false});save();render();return}
+S.wt=Object.assign(w,{on:true});save();render();
+try{Notification.requestPermission().then(()=>toast('تمام 💧 هنذكّرك كل '+w.n+' ساعة طول ما التطبيق مفتوح'))}catch(e){toast('هنذكّرك داخل الصفحة بس')}}
+let wk='';setInterval(()=>{const w=WT();if(!w.on)return;const d=new Date(),h=d.getHours(),k=d.toDateString()+h;if(d.getMinutes()==0&&h>=w.f&&h<=w.t&&(h-w.f)%w.n==0&&wk!=k){wk=k;wn()}},20000);
+let LA=null;
+function pty(sr){const n=Math.floor(sr*2.2),o=new Float32Array(n),add=(t0,d,f,v,f2)=>{for(let k=0;k<d*sr;k++){const i=Math.floor(t0*sr)+k;if(i>=n)break;const t=k/sr,fr=f2?f+(f2-f)*t/d:f;o[i]+=v*Math.exp(-3*t/d)*Math.sin(2*Math.PI*fr*t)}};
+add(0,.6,140,.9,40);[523,659,784,1047].forEach((f,i)=>add(.35+i*.12,.25,f,.25));[523,659,784,1047].forEach(f=>add(.85,1,f,.12));
+for(let j=0;j<40;j++){const s=Math.floor((.4+Math.random()*1.4)*sr);for(let k=0;k<sr*.06&&s+k<n;k++)o[s+k]+=(Math.random()*2-1)*.3*(1-k/(sr*.06))}
+let m=0;for(const x of o)m=Math.max(m,Math.abs(x));return o.map(x=>x/(m||1))}
+function buildLock(now){const ev=[];let t=T.end;for(let i=T.ph;i<P().length;i++){ev.push(t);if(i+1<P().length)t+=P()[i+1][1]*60000}
+const secs=Math.ceil((t-now)/1000)+4,sr=secs>3600?4000:8000,n=secs*sr,u=new Uint8Array(44+n).fill(128),dv=new DataView(u.buffer),w=(o,s)=>{for(let i=0;i<s.length;i++)u[o+i]=s.charCodeAt(i)};
+w(0,'RIFF');dv.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr,true);dv.setUint16(32,1,true);dv.setUint16(34,8,true);w(36,'data');dv.setUint32(40,n,true);
+const p=pty(sr);ev.forEach(e=>{const at=Math.max(0,Math.floor((e-now)/1000*sr));for(let k=0;k<p.length&&at+k<n;k++)u[44+at+k]=Math.max(0,Math.min(255,128+Math.round(p[k]*110)))});return u}
+function lockOff(){if(LA){try{LA.pause();URL.revokeObjectURL(LA.src)}catch(e){}LA=null}}
+function lockToggle(){if(LA){lockOff();toast('اتقفل وضع القفل');return}
+if(!T.run){toast('شغّلي المؤقت الأول');return}
+try{const url=URL.createObjectURL(new Blob([buildLock(Date.now())],{type:'audio/wav'})),a=new Audio(url);LA=a;a.onended=()=>{LA=null;render()};
+a.play().then(()=>{toast('وضع القفل شغّال 🔒 اقفلي الشاشة، والموبايل هيرن لما كل مرحلة تخلص');render()}).catch(()=>{LA=null;toast('المتصفح منع تشغيل الصوت، جرّبي تدوسي تاني');render()});
+if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'⏱ المؤقت شغّال',artist:'رحلة المذاكرة'})}catch(e){LA=null;toast('مقدرتش أشغّل وضع القفل على المتصفح ده')}}
 document.addEventListener('click',onc);document.addEventListener('keydown',onk);
-render();
+restore();sync();render();pwa();
 </script></body></html>
