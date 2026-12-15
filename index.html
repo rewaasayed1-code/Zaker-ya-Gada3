@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f5a3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="المذاكرة"><link rel="manifest" id="mf">
-<link rel="apple-touch-icon" id="ai"><title>رحلة المذاكرة</title>
+<meta name="theme-color" content="#1f5a3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ذاكر يا جدع"><link rel="manifest" id="mf">
+<link rel="apple-touch-icon" id="ai"><title>ذاكر يا جدع</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f6fb;--cd:#fff;--c2:#eaeff8;--tx:#1b2333;--mu:#69758f;--ac:#000;--at:#fff;--ac2:#6366f1;--ok:#000;--bd:#dbe2ef;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -202,8 +202,73 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--c2
 #sp h2{font-family:Cairo,system-ui,sans-serif !important}
 #sp button{font-family:Cairo,system-ui,sans-serif !important}
 
+
+/* ===== Premium forest-green identity & launch motion ===== */
+:root{
+  --brand-deep:#103d2b;
+  --brand-mid:#1d6544;
+  --brand-glow:#8fd9ad;
+}
+header h1{
+  background:linear-gradient(135deg,rgba(255,253,246,.88),rgba(230,235,221,.72)) !important;
+  border:1px solid rgba(29,101,68,.12);
+  box-shadow:0 8px 28px rgba(16,61,43,.08),inset 0 1px 0 rgba(255,255,255,.8);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  padding:8px 12px 12px;
+}
+header h1 span.glow{
+  background:linear-gradient(115deg,#0b3525 0%,#176442 28%,#65b987 52%,#176442 76%,#0b3525 100%) 0 0/220% 100% !important;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  color:transparent !important;
+  filter:drop-shadow(0 2px 2px rgba(8,48,31,.22)) drop-shadow(0 7px 18px rgba(23,100,66,.28)) drop-shadow(0 0 28px rgba(93,190,132,.2)) !important;
+  font-weight:800;
+}
+header h1::after{
+  background:linear-gradient(90deg,#0d3b29,#62b783,#0d3b29);
+  box-shadow:0 0 14px rgba(75,165,111,.35);
+}
+#sp{
+  background:
+    radial-gradient(ellipse at 50% 22%,rgba(104,190,137,.34),transparent 43%),
+    radial-gradient(ellipse at 12% 88%,rgba(45,119,79,.26),transparent 38%),
+    linear-gradient(145deg,#092d20,#10452f 52%,#09271d) !important;
+  color:#f4fff7 !important;
+  opacity:1;
+  transition:opacity .42s ease, transform .42s ease, filter .42s ease;
+}
+#sp h2{
+  color:#e5ffed !important;
+  font-size:clamp(30px,8vw,42px) !important;
+  letter-spacing:.2px;
+  text-shadow:0 4px 24px rgba(117,222,157,.25) !important;
+}
+#sp .dial{
+  background:conic-gradient(#9be5b5 0 72%,rgba(255,255,255,.16) 0) !important;
+  box-shadow:0 0 55px rgba(100,205,142,.18);
+}
+#sp .dial::before{background:#123b2a !important}
+#sp button{
+  background:linear-gradient(135deg,#c4f3d2,#78c997) !important;
+  color:#103d2b !important;
+  box-shadow:0 10px 30px rgba(0,0,0,.2),0 0 24px rgba(133,224,164,.18);
+  transition:transform .2s ease,box-shadow .2s ease;
+}
+#sp button:active{transform:scale(.96)}
+#sp.sp-exit{opacity:0;transform:scale(1.025);filter:blur(8px);pointer-events:none}
+#app{animation:appReveal .55s cubic-bezier(.2,.75,.25,1) both}
+@keyframes appReveal{
+  from{opacity:0;transform:translateY(12px) scale(.99);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #app{animation:none}
+  #sp{transition:none}
+}
+
 </style></head><body>
-<header><h1><span class="glow">رحلة المذاكرة</span></h1><div class="tools"><button data-act="pip" data-v="t"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>مؤقت عائم</span></button><button data-act="pip" data-v="k"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>مهام عائمة</span></button><button data-act="ins"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span>تثبيت</span></button><button data-act="chr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>الشخصية</span></button><button data-act="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg><span>المظهر</span></button></div><div id="acc"></div></header>
+<header><h1><span class="glow">ذاكر يا جدع</span></h1><div class="tools"><button data-act="pip" data-v="k"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>مهام عائمة</span></button><button data-act="ins"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span>تثبيت كتطبيق</span></button><button data-act="chr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>الشخصية</span></button><button data-act="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg><span>المظهر</span></button></div><div id="acc"></div></header>
 <nav id="nav"></nav><div id="app"></div><div id="ft">مهندسين ملوك الجدعنه 👑<small>Under the supervision of Rewaa</small></div><div id="toast"></div><div id="sp"></div>
 <div id="ins" class="ov"><div class="pn"><b>📲 تثبيت التطبيق على الموبايل</b><div id="inb"></div><div class="bt"><button data-act="insx">تمام</button></div></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -333,7 +398,7 @@ function render(){const T2={t:'المذاكرة',c:'المواد',m:'المجت�
 $('#nav').innerHTML=Object.keys(T2).map(k=>`<button class="${S.tab==k?'on':''}" data-act="tab" data-v="${k}">${NI[k]}<span>${T2[k]}</span></button>`).join('');
 $('#app').innerHTML=S.tab=='t'?panel()+(P()[T.ph][2]==-2?chess():'')+tasks()+water():S.tab=='x'?chess():S.tab=='c'?courses():S.tab=='m'?cview():S.tab=='a'?aview():stats();
 if(W.t)W.t.el.innerHTML=panel();if(W.k)W.k.el.innerHTML=tasks()}
-function upd(){const p=P()[T.ph],docs=[document,...[W.t,W.k].filter(Boolean).map(x=>x.w.document)];docs.forEach(d=>{d.querySelectorAll('.tm').forEach(e=>e.textContent=fmt(T.left));d.querySelectorAll('.rg').forEach(e=>e.style.strokeDashoffset=off());d.querySelectorAll('.msg').forEach(e=>e.textContent=MSG)});document.title=T.run?fmt(T.left)+' · '+p[0]:'رحلة المذاكرة'}
+function upd(){const p=P()[T.ph],docs=[document,...[W.t,W.k].filter(Boolean).map(x=>x.w.document)];docs.forEach(d=>{d.querySelectorAll('.tm').forEach(e=>e.textContent=fmt(T.left));d.querySelectorAll('.rg').forEach(e=>e.style.strokeDashoffset=off());d.querySelectorAll('.msg').forEach(e=>e.textContent=MSG)});document.title=T.run?fmt(T.left)+' · '+p[0]:'ذاكر يا جدع'}
 function tik(){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='square';o.frequency.setValueAtTime(1800,t);o.frequency.exponentialRampToValueAtTime(900,t+.04);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.07)}catch(e){}}
 function party(){try{ac=ac||new AudioContext();const t0=ac.currentTime,tone=(f,t,d,v,f2,ty)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=ty||'triangle';o.frequency.setValueAtTime(f,t0+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+t+d);g.gain.setValueAtTime(v,t0+t);g.gain.exponentialRampToValueAtTime(.001,t0+t+d);o.connect(g);g.connect(ac.destination);o.start(t0+t);o.stop(t0+t+d)};
 tone(150,0,.6,.9,35,'sine');[523,659,784,1047].forEach((f,i)=>tone(f,.35+i*.12,.25,.25));[523,659,784,1047].forEach(f=>tone(f,.85,1,.12,0,'sawtooth'));
@@ -396,15 +461,15 @@ const on={all:()=>S.d[D.l]==15,bit:()=>S.d[D.l]>>D.b&1,tk:()=>S.tk[D.i]&&S.tk[D.
 save();if(r)render()}
 function onk(e){if(e.key=='Enter'&&e.target.classList.contains('ti')){const b=e.target.parentNode.querySelector('[data-act]');b&&b.click()}if(e.key=='Enter'&&e.target.classList.contains('li')){e.target.parentNode.querySelector('[data-act]').click()}}
 function icon(n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),k=n/512;
-const g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#163d2a');g.addColorStop(1,'#2f7a52');x.fillStyle=g;x.fillRect(0,0,n,n);
-x.fillStyle='rgba(255,255,255,.08)';x.beginPath();x.arc(420*k,90*k,170*k,0,7);x.fill();
+const g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#092d20');g.addColorStop(.55,'#14583a');g.addColorStop(1,'#24734d');x.fillStyle=g;x.fillRect(0,0,n,n);
+x.fillStyle='rgba(170,239,197,.14)';x.beginPath();x.arc(420*k,90*k,170*k,0,7);x.fill();
 x.fillStyle='#fff';x.beginPath();x.arc(256*k,292*k,140*k,0,7);x.fill();
-const cap=x.createLinearGradient(96*k,180*k,416*k,260*k);cap.addColorStop(0,'#8fd9b0');cap.addColorStop(1,'#4fa97a');x.fillStyle=cap;
+const cap=x.createLinearGradient(96*k,180*k,416*k,260*k);cap.addColorStop(0,'#b8f0ce');cap.addColorStop(1,'#58bd83');x.fillStyle=cap;
 x.beginPath();x.arc(256*k,232*k,150*k,Math.PI,0);x.fill();x.fillRect(96*k,226*k,320*k,34*k);
-x.fillStyle='#183528';x.beginPath();x.arc(210*k,300*k,16*k,0,7);x.arc(302*k,300*k,16*k,0,7);x.fill();
+x.fillStyle='#0b3826';x.beginPath();x.arc(210*k,300*k,16*k,0,7);x.arc(302*k,300*k,16*k,0,7);x.fill();
 x.strokeStyle='#183528';x.lineWidth=12*k;x.lineCap='round';x.beginPath();x.moveTo(220*k,350*k);x.lineTo(292*k,350*k);x.stroke();return c.toDataURL('image/png')}
 function pwa(){try{document.getElementById('ai').href=icon(180);
-const m={name:'رحلة المذاكرة',short_name:'المذاكرة',lang:'ar',dir:'rtl',display:'standalone',background_color:'#163d2a',theme_color:'#1f5a3a',start_url:location.href.split('#')[0],scope:location.href.replace(/[^/]*$/,''),icons:[{src:icon(192),sizes:'192x192',type:'image/png'},{src:icon(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
+const m={name:'ذاكر يا جدع',short_name:'ذاكر يا جدع',lang:'ar',dir:'rtl',display:'standalone',background_color:'#F2F4EC',theme_color:'#14583a',start_url:location.href.split('#')[0],scope:location.href.replace(/[^/]*$/,''),icons:[{src:icon(192),sizes:'192x192',type:'image/png'},{src:icon(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
 document.getElementById('mf').href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
 const bt=document.querySelector('[data-act=ins]');if(bt&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone))bt.style.display='none'}catch(e){}}
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
@@ -453,7 +518,7 @@ function lockToggle(){if(LA){lockOff();toast('اتقفل وضع القفل');ret
 if(!T.run){toast('شغّل المؤقت الأول');return}
 try{const url=URL.createObjectURL(new Blob([buildLock(Date.now())],{type:'audio/wav'})),a=new Audio(url);LA=a;a.onended=()=>{LA=null;render()};
 a.play().then(()=>{toast('وضع القفل شغّال 🔒 اقفل الشاشة، والموبايل هيرن لما كل مرحلة تخلص');render()}).catch(()=>{LA=null;toast('المتصفح منع تشغيل الصوت، جرّب تدوس تاني');render()});
-if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'⏱ المؤقت شغّال',artist:'رحلة المذاكرة'})}catch(e){LA=null;toast('مقدرتش أشغّل وضع القفل على المتصفح ده')}}
+if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:'⏱ المؤقت شغّال',artist:'ذاكر يا جدع'})}catch(e){LA=null;toast('مقدرتش أشغّل وضع القفل على المتصفح ده')}}
 const TB=['t','c','m','x','s'],Y={};
 function go(v){if(v==S.tab){scrollTo({top:0,behavior:'smooth'});return}
 const el=$('#app'),fwd=TB.indexOf(v)>TB.indexOf(S.tab);Y[S.tab]=scrollY;S.tab=v;save();render();scrollTo(0,Y[v]||0);
@@ -464,14 +529,14 @@ $('#app').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedT
 if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy))return;const v=TB[TB.indexOf(S.tab)+(dx>0?1:-1)];if(v)go(v)},{passive:true});
 document.addEventListener('click',onc);document.addEventListener('keydown',onk);
 restore();sync();render();pwa();
-$('#sp').innerHTML='<h2>رحلة المذاكرة</h2><div class="dial">'+bot('work')+'</div><svg class="std" viewBox="0 0 360 140" role="img" aria-label="طلاب بيذاكروا"><g transform="translate(70 0)"><path d="M-24 40q-6-34 24-34t24 34z" fill="#3b2a22"/><path d="M-30 112q0-48 30-48t30 48z" fill="#e0685e"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#3b2a22"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#9db2ff" stroke-width="2"/></g><g transform="translate(180 0)"><path d="M-30 112q0-48 30-48t30 48z" fill="#4fa38a"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#1f1c1b"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#9db2ff" stroke-width="2"/></g><g transform="translate(290 0)"><path d="M-24 40q-6-34 24-34t24 34z" fill="#5a3624"/><path d="M-30 112q0-48 30-48t30 48z" fill="#e3a93b"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#5a3624"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#9db2ff" stroke-width="2"/></g><rect x="10" y="110" width="340" height="10" rx="5" fill="#c99b6b"/><path d="M35 120v18M325 120v18" stroke="#c99b6b" stroke-width="8"/></svg><div id="spa"></div>';
+$('#sp').innerHTML='<h2>ذاكر يا جدع</h2><div class="dial">'+bot('work')+'</div><svg class="std" viewBox="0 0 360 140" role="img" aria-label="طلاب بيذاكروا"><g transform="translate(70 0)"><path d="M-24 40q-6-34 24-34t24 34z" fill="#3b2a22"/><path d="M-30 112q0-48 30-48t30 48z" fill="#e0685e"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#3b2a22"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#9db2ff" stroke-width="2"/></g><g transform="translate(180 0)"><path d="M-30 112q0-48 30-48t30 48z" fill="#4fa38a"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#1f1c1b"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#9db2ff" stroke-width="2"/></g><g transform="translate(290 0)"><path d="M-24 40q-6-34 24-34t24 34z" fill="#5a3624"/><path d="M-30 112q0-48 30-48t30 48z" fill="#e3a93b"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#5a3624"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#9db2ff" stroke-width="2"/></g><rect x="10" y="110" width="340" height="10" rx="5" fill="#c99b6b"/><path d="M35 120v18M325 120v18" stroke="#c99b6b" stroke-width="8"/></svg><div id="spa"></div>';
 
 /* ===== تسجيل الدخول وحفظ البيانات (Firebase) ===== */
 const FB={apiKey:"AIzaSyAH0IyUTvt8iPUJ_DHrNcPbJzmm0mTED7M",authDomain:"zaker-ya-gada3.firebaseapp.com",projectId:"zaker-ya-gada3",appId:"1:895130922707:web:2e54d1ba03d79728b32e26"}; // ← الصق بيانات مشروعك هنا
 var fdb=null,fau=null,fuid=null,ptm=null;
 const em=u=>u+'@sj.app',ERR={'auth/invalid-credential':'اسم المستخدم أو كلمة السر غلط','auth/user-not-found':'الحساب مش موجود','auth/wrong-password':'كلمة السر غلط','auth/email-already-in-use':'اسم المستخدم ده مأخود، اختار غيره','auth/invalid-api-key':'مفتاح Firebase غلط في الملف','auth/api-key-not-valid.-please-pass-a-valid-api-key.':'مفتاح Firebase غلط في الملف','auth/operation-not-allowed':'تسجيل الدخول بالإيميل مش مفعّل','auth/network-request-failed':'مفيش اتصال بالنت','auth/too-many-requests':'محاولات كتير، استنى شوية'};
 const lmsg=t=>{const e=$('#lm');if(e)e.textContent=t};
-function spStart(nt){const a=$('#spa');if(sessionStorage.getItem('skip')){sessionStorage.removeItem('skip');$('#sp').remove();return}if(!a)return;a.innerHTML=(nt?'<p class="dsl" style="color:#ffd98a;font-size:14px">⚠️ تسجيل الدخول مش شغّال هنا. افتحي التطبيق من لينك GitHub في المتصفح (ومعاكي نت)، مش من الملف مباشرة.</p>':'')+'<button id="spb">ابدأ المذاكرة</button>';$('#spb').onclick=()=>$('#sp').remove()}
+function spStart(nt){const a=$('#spa');if(sessionStorage.getItem('skip')){sessionStorage.removeItem('skip');$('#sp').remove();return}if(!a)return;a.innerHTML=(nt?'<p class="dsl" style="color:#ffd98a;font-size:14px">⚠️ تسجيل الدخول مش شغّال هنا. افتحي التطبيق من لينك GitHub في المتصفح (ومعاكي نت)، مش من الملف مباشرة.</p>':'')+'<button id="spb">ابدأ المذاكرة</button>';$('#spb').onclick=()=>{const splash=$('#sp');splash.classList.add('sp-exit');setTimeout(()=>splash.remove(),440)}}
 let lnew=0;
 function spLogin(){const a=$('#spa');if(!a)return;
 a.innerHTML='<div class="lg"><input id="lu" dir="ltr" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="none" autocomplete="username"><input id="lp" dir="ltr" type="password" placeholder="كلمة السر"><p id="lm"></p><button id="li"></button><div class="sw"><span id="lt"></span> <a id="ls" href="#"></a></div><p class="dsl">بالتسجيل: اسمك وسكورك بيظهروا في المجتمعات، وصاحبة التطبيق تقدر تشوف بيانات مذاكرتك. باقي المستخدمين مش بيشوفوها.</p></div>';
