@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f5a3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ذاكر يا جدع"><link rel="manifest" id="mf">
+<meta name="theme-color" content="#102D24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ذاكر يا جدع"><link rel="manifest" id="mf">
 <link rel="apple-touch-icon" id="ai"><title>ذاكر يا جدع</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -155,50 +155,50 @@ header h1{background:color-mix(in srgb,var(--cd) 90%,transparent);border-radius:
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--c2);padding:8px;border-radius:10px;max-height:260px;overflow:auto}
 .dsl{color:#ffffffaa;font-size:12px;line-height:1.7;margin:10px 0 0}
 
-/* ===== Sage & Cream palette: visual styling only ===== */
+/* ===== Deep Forest Green & Warm Cream palette: visual styling only ===== */
 :root{
-  --bg:#F2F4EC !important;
-  --cd:#FFFDF6 !important;
-  --c2:#E6EBDD !important;
-  --tx:#344238 !important;
-  --mu:#788477 !important;
-  --ac:#879B82 !important;
-  --at:#FFFDF6 !important;
-  --ac2:#A3B69A !important;
-  --ok:#71896F !important;
-  --bd:#D6DFD1 !important;
-  color-scheme:light !important;
+  --bg:#102D24 !important;
+  --cd:#1B3B30 !important;
+  --c2:#294B3D !important;
+  --tx:#F4F0E6 !important;
+  --mu:#C2CBBE !important;
+  --ac:#C7D8B8 !important;
+  --at:#102D24 !important;
+  --ac2:#E5E8D5 !important;
+  --ok:#B8CDAA !important;
+  --bd:#426151 !important;
+  color-scheme:dark !important;
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --bg:#F2F4EC !important;--cd:#FFFDF6 !important;--c2:#E6EBDD !important;
-    --tx:#344238 !important;--mu:#788477 !important;--ac:#879B82 !important;
-    --at:#FFFDF6 !important;--ac2:#A3B69A !important;--ok:#71896F !important;
-    --bd:#D6DFD1 !important;color-scheme:light !important;
+    --bg:#102D24 !important;--cd:#1B3B30 !important;--c2:#294B3D !important;
+    --tx:#F4F0E6 !important;--mu:#C2CBBE !important;--ac:#C7D8B8 !important;
+    --at:#102D24 !important;--ac2:#E5E8D5 !important;--ok:#B8CDAA !important;
+    --bd:#426151 !important;color-scheme:dark !important;
   }
 }
 :root[data-theme="dark"]{
-  --bg:#F2F4EC !important;--cd:#FFFDF6 !important;--c2:#E6EBDD !important;
-  --tx:#344238 !important;--mu:#788477 !important;--ac:#879B82 !important;
-  --at:#FFFDF6 !important;--ac2:#A3B69A !important;--ok:#71896F !important;
-  --bd:#D6DFD1 !important;color-scheme:light !important;
+  --bg:#102D24 !important;--cd:#1B3B30 !important;--c2:#294B3D !important;
+  --tx:#F4F0E6 !important;--mu:#C2CBBE !important;--ac:#C7D8B8 !important;
+  --at:#102D24 !important;--ac2:#E5E8D5 !important;--ok:#B8CDAA !important;
+  --bd:#426151 !important;color-scheme:dark !important;
 }
-/* Match the focus screen and its controls to the same palette. */
+/* Match the opening screen and controls to deep green with warm cream. */
 #sp{
-  background:radial-gradient(circle at 50% 30%,#DCE6D5,#F2F4EC 72%) !important;
-  color:#344238 !important;
+  background:radial-gradient(circle at 50% 30%,#24523E,#102D24 72%) !important;
+  color:#F4F0E6 !important;
 }
-#sp h2{color:#71896F !important;text-shadow:none !important}
+#sp h2{color:#E5E8D5 !important;text-shadow:0 2px 14px rgba(199,216,184,.18) !important}
 #sp button,#sp .lg>button{
-  background:#879B82 !important;color:#FFFDF6 !important;
+  background:#DCE6CC !important;color:#17392B !important;
 }
-#sp .lr button:last-child{background:#DCE6D5 !important;color:#344238 !important}
-#sp .lg input{background:#FFFDF6 !important;color:#344238 !important;border-color:#D6DFD1 !important}
-#sp .lg input::placeholder{color:#788477 !important}
-#sp .sw{color:#59695B !important}
-#sp .sw a,#sp #lm{color:#71896F !important}
-.dial{background:conic-gradient(#879B82 0 72%,#879B8233 0) !important}
-.dial::before{background:#FFFDF6 !important}
+#sp .lr button:last-child{background:#294B3D !important;color:#F4F0E6 !important}
+#sp .lg input{background:#1B3B30 !important;color:#F4F0E6 !important;border-color:#426151 !important}
+#sp .lg input::placeholder{color:#C2CBBE !important}
+#sp .sw{color:#D4DDCF !important}
+#sp .sw a,#sp #lm{color:#DCE6CC !important}
+.dial{background:conic-gradient(#C7D8B8 0 72%,#C7D8B833 0) !important}
+.dial::before{background:#17392B !important}
 #sp h2{font-family:Cairo,system-ui,sans-serif !important}
 #sp button{font-family:Cairo,system-ui,sans-serif !important}
 
@@ -461,15 +461,28 @@ const on={all:()=>S.d[D.l]==15,bit:()=>S.d[D.l]>>D.b&1,tk:()=>S.tk[D.i]&&S.tk[D.
 save();if(r)render()}
 function onk(e){if(e.key=='Enter'&&e.target.classList.contains('ti')){const b=e.target.parentNode.querySelector('[data-act]');b&&b.click()}if(e.key=='Enter'&&e.target.classList.contains('li')){e.target.parentNode.querySelector('[data-act]').click()}}
 function icon(n){const c=document.createElement('canvas');c.width=c.height=n;const x=c.getContext('2d'),k=n/512;
-const g=x.createLinearGradient(0,0,n,n);g.addColorStop(0,'#092d20');g.addColorStop(.55,'#14583a');g.addColorStop(1,'#24734d');x.fillStyle=g;x.fillRect(0,0,n,n);
-x.fillStyle='rgba(170,239,197,.14)';x.beginPath();x.arc(420*k,90*k,170*k,0,7);x.fill();
-x.fillStyle='#fff';x.beginPath();x.arc(256*k,292*k,140*k,0,7);x.fill();
-const cap=x.createLinearGradient(96*k,180*k,416*k,260*k);cap.addColorStop(0,'#b8f0ce');cap.addColorStop(1,'#58bd83');x.fillStyle=cap;
-x.beginPath();x.arc(256*k,232*k,150*k,Math.PI,0);x.fill();x.fillRect(96*k,226*k,320*k,34*k);
-x.fillStyle='#0b3826';x.beginPath();x.arc(210*k,300*k,16*k,0,7);x.arc(302*k,300*k,16*k,0,7);x.fill();
-x.strokeStyle='#183528';x.lineWidth=12*k;x.lineCap='round';x.beginPath();x.moveTo(220*k,350*k);x.lineTo(292*k,350*k);x.stroke();return c.toDataURL('image/png')}
+// App icon only: deep green glass tile with a soft mint glow and a refined engineer mark.
+const rr=(ctx,X,Y,W,H,R)=>{ctx.beginPath();ctx.roundRect(X,Y,W,H,R)};
+x.clearRect(0,0,n,n);x.save();
+const bg=x.createLinearGradient(0,0,n,n);bg.addColorStop(0,'#092d20');bg.addColorStop(.52,'#104b35');bg.addColorStop(1,'#06271d');
+x.fillStyle=bg;rr(x,0,0,n,n,92*k);x.fill();
+const glow=x.createRadialGradient(256*k,190*k,12*k,256*k,190*k,250*k);glow.addColorStop(0,'rgba(139,239,184,.34)');glow.addColorStop(.55,'rgba(91,196,139,.13)');glow.addColorStop(1,'rgba(91,196,139,0)');x.fillStyle=glow;rr(x,0,0,n,n,92*k);x.fill();
+// subtle glass highlight
+x.strokeStyle='rgba(205,255,224,.16)';x.lineWidth=5*k;rr(x,12*k,12*k,488*k,488*k,82*k);x.stroke();
+// soft halo behind the helmet
+x.save();x.shadowColor='rgba(137,244,184,.48)';x.shadowBlur=34*k;x.fillStyle='rgba(157,242,190,.10)';x.beginPath();x.arc(256*k,260*k,142*k,0,Math.PI*2);x.fill();x.restore();
+// engineer face
+x.fillStyle='#e7f7ed';x.beginPath();x.arc(256*k,302*k,103*k,0,Math.PI*2);x.fill();
+x.fillStyle='#174b35';x.beginPath();x.arc(218*k,302*k,10*k,0,Math.PI*2);x.arc(294*k,302*k,10*k,0,Math.PI*2);x.fill();
+x.strokeStyle='#174b35';x.lineWidth=11*k;x.lineCap='round';x.beginPath();x.moveTo(224*k,352*k);x.quadraticCurveTo(256*k,373*k,288*k,352*k);x.stroke();
+// mint-green safety helmet
+const hg=x.createLinearGradient(130*k,150*k,390*k,250*k);hg.addColorStop(0,'#c9f7d9');hg.addColorStop(.55,'#82d9a7');hg.addColorStop(1,'#4cae79');
+x.fillStyle=hg;x.strokeStyle='#d7ffe4';x.lineWidth=7*k;x.beginPath();x.moveTo(145*k,240*k);x.quadraticCurveTo(151*k,137*k,256*k,137*k);x.quadraticCurveTo(361*k,137*k,367*k,240*k);x.closePath();x.fill();x.stroke();
+x.strokeStyle='rgba(13,72,48,.55)';x.lineWidth=9*k;x.beginPath();x.moveTo(256*k,146*k);x.lineTo(256*k,231*k);x.stroke();
+x.fillStyle='#b5f0cb';x.strokeStyle='#e0ffea';x.lineWidth=7*k;rr(x,111*k,228*k,290*k,39*k,19*k);x.fill();x.stroke();
+x.restore();return c.toDataURL('image/png')}
 function pwa(){try{document.getElementById('ai').href=icon(180);
-const m={name:'ذاكر يا جدع',short_name:'ذاكر يا جدع',lang:'ar',dir:'rtl',display:'standalone',background_color:'#F2F4EC',theme_color:'#14583a',start_url:location.href.split('#')[0],scope:location.href.replace(/[^/]*$/,''),icons:[{src:icon(192),sizes:'192x192',type:'image/png'},{src:icon(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
+const m={name:'ذاكر يا جدع',short_name:'ذاكر يا جدع',lang:'ar',dir:'rtl',display:'standalone',background_color:'#102D24',theme_color:'#102D24',start_url:location.href.split('#')[0],scope:location.href.replace(/[^/]*$/,''),icons:[{src:icon(192),sizes:'192x192',type:'image/png'},{src:icon(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
 document.getElementById('mf').href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
 const bt=document.querySelector('[data-act=ins]');if(bt&&(matchMedia('(display-mode: standalone)').matches||navigator.standalone))bt.style.display='none'}catch(e){}}
 let dp=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
