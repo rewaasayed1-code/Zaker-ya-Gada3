@@ -3,7 +3,7 @@
 <link rel="apple-touch-icon" id="ai"><title>ذاكر يا جدع</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f6fb;--cd:#fff;--c2:#eaeff8;--tx:#1b2333;--mu:#69758f;--ac:#000;--at:#fff;--ac2:#6366f1;--ok:#000;--bd:#dbe2ef;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#f3f2e8;--cd:#fffdf6;--c2:#e7eddf;--tx:#20352a;--mu:#718074;--ac:#1f5a3a;--at:#fff;--ac2:#3a8f64;--ok:#1f5a3a;--bd:#d6dfd1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1220;--cd:#161d30;--c2:#1f2840;--tx:#e8edf8;--mu:#8e9bb8;--ac:#f1f5f9;--at:#0d1220;--ac2:#818cf8;--ok:#f1f5f9;--bd:#2a3452;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0d1220;--cd:#161d30;--c2:#1f2840;--tx:#e8edf8;--mu:#8e9bb8;--ac:#f1f5f9;--at:#0d1220;--ac2:#818cf8;--ok:#f1f5f9;--bd:#2a3452;color-scheme:dark}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -139,6 +139,17 @@ header h1{background:color-mix(in srgb,var(--cd) 90%,transparent);border-radius:
 .dxx{position:absolute;top:10px;left:10px;padding:6px 12px}
 .avb{display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;margin-top:18px}.avb small{color:var(--mu)}
 .dp h3{margin:8px 0 14px}
+#dr{position:fixed;inset:0;z-index:50;display:none;direction:rtl}
+#dr.on{display:block}
+#dr .dsc{position:absolute;inset:0;background:rgba(8,22,14,.55);animation:drawerFade .18s ease-out}
+#dr .dp{position:absolute;top:0;right:0;width:min(88vw,380px);height:100%;height:100dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--cd);color:var(--tx);border-left:1px solid var(--bd);border-radius:0 18px 18px 0;padding:58px 18px 24px;box-shadow:-12px 0 36px rgba(0,0,0,.18);animation:drawerIn .24s ease-out}
+#dr .dxx{position:absolute;top:12px;left:12px;right:auto}
+#pfb{border:0;background:var(--c2);border-radius:50%;width:42px;height:42px;padding:3px;display:grid;place-items:center}
+.av{width:76px;height:76px;border-radius:50%;object-fit:cover;background:var(--c2);display:grid;place-items:center;font-weight:800;font-size:25px;color:var(--ac)}
+.av.sm{width:34px;height:34px;font-size:14px}
+@keyframes drawerIn{from{transform:translateX(100%)}to{transform:translateX(0)}}
+@keyframes drawerFade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#dr .dp,#dr .dsc{animation:none}}
 .sg{display:flex;gap:8px;margin:0 0 14px}.sg>div{flex:1;background:var(--c2);border-radius:14px;padding:10px 4px}.sg b{display:block;font-size:20px}.sg small{color:var(--mu);font-size:11px}
 .pw{display:flex;flex-direction:column;gap:8px;text-align:right;margin-bottom:14px;background:var(--c2);border-radius:14px;padding:12px}
 .pw input,.add input{padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:inherit;min-width:0}
@@ -352,22 +363,22 @@ function icon(n){const c=document.createElement('canvas');c.width=c.height=n;con
 // App icon only: deep green glass tile with a soft mint glow and a refined engineer mark.
 const rr=(ctx,X,Y,W,H,R)=>{ctx.beginPath();ctx.roundRect(X,Y,W,H,R)};
 x.clearRect(0,0,n,n);x.save();
-const bg=x.createLinearGradient(0,0,n,n);bg.addColorStop(0,'#092d20');bg.addColorStop(.52,'#104b35');bg.addColorStop(1,'#06271d');
+const bg=x.createLinearGradient(0,0,n,n);bg.addColorStop(0,'#e8efdf');bg.addColorStop(.52,'#c9dcc5');bg.addColorStop(1,'#b7cfb7');
 x.fillStyle=bg;rr(x,0,0,n,n,92*k);x.fill();
-const glow=x.createRadialGradient(256*k,190*k,12*k,256*k,190*k,250*k);glow.addColorStop(0,'rgba(139,239,184,.34)');glow.addColorStop(.55,'rgba(91,196,139,.13)');glow.addColorStop(1,'rgba(91,196,139,0)');x.fillStyle=glow;rr(x,0,0,n,n,92*k);x.fill();
+const glow=x.createRadialGradient(256*k,190*k,12*k,256*k,190*k,250*k);glow.addColorStop(0,'rgba(255,252,232,.62)');glow.addColorStop(.55,'rgba(75,132,86,.14)');glow.addColorStop(1,'rgba(75,132,86,0)');x.fillStyle=glow;rr(x,0,0,n,n,92*k);x.fill();
 // subtle glass highlight
-x.strokeStyle='rgba(205,255,224,.16)';x.lineWidth=5*k;rr(x,12*k,12*k,488*k,488*k,82*k);x.stroke();
+x.strokeStyle='rgba(31,90,58,.22)';x.lineWidth=5*k;rr(x,12*k,12*k,488*k,488*k,82*k);x.stroke();
 // soft halo behind the helmet
-x.save();x.shadowColor='rgba(137,244,184,.48)';x.shadowBlur=34*k;x.fillStyle='rgba(157,242,190,.10)';x.beginPath();x.arc(256*k,260*k,142*k,0,Math.PI*2);x.fill();x.restore();
+x.save();x.shadowColor='rgba(31,90,58,.25)';x.shadowBlur=34*k;x.fillStyle='rgba(255,250,226,.38)';x.beginPath();x.arc(256*k,260*k,142*k,0,Math.PI*2);x.fill();x.restore();
 // engineer face
-x.fillStyle='#e7f7ed';x.beginPath();x.arc(256*k,302*k,103*k,0,Math.PI*2);x.fill();
-x.fillStyle='#174b35';x.beginPath();x.arc(218*k,302*k,10*k,0,Math.PI*2);x.arc(294*k,302*k,10*k,0,Math.PI*2);x.fill();
+x.fillStyle='#fff8e8';x.beginPath();x.arc(256*k,302*k,103*k,0,Math.PI*2);x.fill();
+x.fillStyle='#1f5a3a';x.beginPath();x.arc(218*k,302*k,10*k,0,Math.PI*2);x.arc(294*k,302*k,10*k,0,Math.PI*2);x.fill();
 x.strokeStyle='#174b35';x.lineWidth=11*k;x.lineCap='round';x.beginPath();x.moveTo(224*k,352*k);x.quadraticCurveTo(256*k,373*k,288*k,352*k);x.stroke();
 // mint-green safety helmet
-const hg=x.createLinearGradient(130*k,150*k,390*k,250*k);hg.addColorStop(0,'#c9f7d9');hg.addColorStop(.55,'#82d9a7');hg.addColorStop(1,'#4cae79');
-x.fillStyle=hg;x.strokeStyle='#d7ffe4';x.lineWidth=7*k;x.beginPath();x.moveTo(145*k,240*k);x.quadraticCurveTo(151*k,137*k,256*k,137*k);x.quadraticCurveTo(361*k,137*k,367*k,240*k);x.closePath();x.fill();x.stroke();
+const hg=x.createLinearGradient(130*k,150*k,390*k,250*k);hg.addColorStop(0,'#4b8b61');hg.addColorStop(.55,'#286b46');hg.addColorStop(1,'#174b32');
+x.fillStyle=hg;x.strokeStyle='#f4f0df';x.lineWidth=7*k;x.beginPath();x.moveTo(145*k,240*k);x.quadraticCurveTo(151*k,137*k,256*k,137*k);x.quadraticCurveTo(361*k,137*k,367*k,240*k);x.closePath();x.fill();x.stroke();
 x.strokeStyle='rgba(13,72,48,.55)';x.lineWidth=9*k;x.beginPath();x.moveTo(256*k,146*k);x.lineTo(256*k,231*k);x.stroke();
-x.fillStyle='#b5f0cb';x.strokeStyle='#e0ffea';x.lineWidth=7*k;rr(x,111*k,228*k,290*k,39*k,19*k);x.fill();x.stroke();
+x.fillStyle='#f4f0df';x.strokeStyle='#fffbea';x.lineWidth=7*k;rr(x,111*k,228*k,290*k,39*k,19*k);x.fill();x.stroke();
 x.restore();return c.toDataURL('image/png')}
 function pwa(){try{document.getElementById('ai').href=icon(180);
 const m={name:'ذاكر يا جدع',short_name:'ذاكر يا جدع',lang:'ar',dir:'rtl',display:'standalone',background_color:'#102D24',theme_color:'#102D24',start_url:location.href.split('#')[0],scope:location.href.replace(/[^/]*$/,''),icons:[{src:icon(192),sizes:'192x192',type:'image/png'},{src:icon(512),sizes:'512x512',type:'image/png',purpose:'any'}]};
