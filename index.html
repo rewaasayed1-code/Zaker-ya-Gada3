@@ -173,6 +173,54 @@ header{position:relative}#acc{position:absolute;top:8px;right:10px;width:auto}
 .lr2{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--bd)}
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--c2);padding:8px;border-radius:10px;max-height:260px;overflow:auto}
 .dsl{color:#ffffffaa;font-size:12px;line-height:1.7;margin:10px 0 0}
+
+/* ===== Sage & Cream palette: visual styling only ===== */
+:root{
+  --bg:#F2F4EC !important;
+  --cd:#FFFDF6 !important;
+  --c2:#E6EBDD !important;
+  --tx:#344238 !important;
+  --mu:#788477 !important;
+  --ac:#879B82 !important;
+  --at:#FFFDF6 !important;
+  --ac2:#A3B69A !important;
+  --ok:#71896F !important;
+  --bd:#D6DFD1 !important;
+  color-scheme:light !important;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#F2F4EC !important;--cd:#FFFDF6 !important;--c2:#E6EBDD !important;
+    --tx:#344238 !important;--mu:#788477 !important;--ac:#879B82 !important;
+    --at:#FFFDF6 !important;--ac2:#A3B69A !important;--ok:#71896F !important;
+    --bd:#D6DFD1 !important;color-scheme:light !important;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#F2F4EC !important;--cd:#FFFDF6 !important;--c2:#E6EBDD !important;
+  --tx:#344238 !important;--mu:#788477 !important;--ac:#879B82 !important;
+  --at:#FFFDF6 !important;--ac2:#A3B69A !important;--ok:#71896F !important;
+  --bd:#D6DFD1 !important;color-scheme:light !important;
+}
+/* Match the focus screen and its controls to the same palette. */
+#sp{
+  background:radial-gradient(circle at 50% 30%,#DCE6D5,#F2F4EC 72%) !important;
+  color:#344238 !important;
+}
+#sp h2{color:#71896F !important;text-shadow:none !important}
+#sp button,#sp .lg>button{
+  background:#879B82 !important;color:#FFFDF6 !important;
+}
+#sp .lr button:last-child{background:#DCE6D5 !important;color:#344238 !important}
+#sp .lg input{background:#FFFDF6 !important;color:#344238 !important;border-color:#D6DFD1 !important}
+#sp .lg input::placeholder{color:#788477 !important}
+#sp .sw{color:#59695B !important}
+#sp .sw a,#sp #lm{color:#71896F !important}
+.dial{background:conic-gradient(#879B82 0 72%,#879B8233 0) !important}
+.dial::before{background:#FFFDF6 !important}
+#sp h2{font-family:Cairo,system-ui,sans-serif !important}
+#sp button{font-family:Cairo,system-ui,sans-serif !important}
+
 </style></head><body>
 <header><h1><span class="glow">رحلة المذاكرة</span></h1><div class="tools"><button data-act="pip" data-v="t"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>مؤقت عائم</span></button><button data-act="pip" data-v="k"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>مهام عائمة</span></button><button data-act="ins"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span>تثبيت</span></button><button data-act="chr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>الشخصية</span></button><button data-act="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg><span>المظهر</span></button></div><div id="acc"></div></header>
 <nav id="nav"></nav><div id="app"></div><div id="ft">مهندسين ملوك الجدعنه 👑<small>Under the supervision of Rewaa</small></div><div id="toast"></div><div id="sp"></div>
