@@ -363,9 +363,17 @@ for(const m of ordr(P.b,gen(P).filter(x=>P.b[x[1]]!='.'))){if(P.b[m[1]].toLowerC
 function ab(P,d,a,be){if((++ND&1023)==0&&Date.now()>DL)throw 0;if(d<=0)return qs(P,a,be,0);
 for(const m of ordr(P.b,gen(P))){if(P.b[m[1]].toLowerCase()=='k')return 1e6+d;const v=-ab(ap(P,m),d-1,-be,-a);if(v>=be)return be;if(v>a)a=v}return a}
 function pick(P,ms){ms=ms||lg(P);if(!ms.length)return null;DL=Date.now()+1500;ND=0;let bm=ms[0];
-for(let d=1;d<=6;d++){let al=-1e9,cb=null;try{for(const m of ordr(P.b,ms).sort((x,y)=>(y==bm)-(x==bm))){const v=-ab(ap(P,m),d-1,-1e9,-al)+Math.random()*3;if(v>al){al=v;cb=m}}}catch(e){break}if(cb)bm=cb;if(Math.abs(al)>9e5)break}return bm}
+for(let d=1;d<=6;d++){let al=-1e9,cb=null;try{for(const m of ordr(P.b,ms).sort((x,y)=>(y==bm)-(x==bm))){const v=-ab(ap(P,m),d-1,-1e9,-al);if(v>al){al=v;cb=m}}}catch(e){break}if(cb)bm=cb;if(Math.abs(al)>9e5)break}return bm}
+
+// أقصى مستوى عملي: Stockfish 19 Lite يعمل داخل Web Worker حتى لا يجمّد واجهة التطبيق.
+let sfWorker=null,sfReady=false,sfPending=null,sfOnBest=null,sfFailed=false;
+const SF_URL='https://cdn.jsdelivr.net/npm/stockfish@19.0.2/bin/stockfish-19-lite-single.js';
+function fenOf(P){const rows=[];for(let r=0;r<8;r++){let row='',empty=0;for(let c=0;c<8;c++){const q=P.b[r*8+c];if(q=='.')empty++;else{if(empty){row+=empty;empty=0}row+=q}}if(empty)row+=empty;rows.push(row)}const ep=P.ep>=0?'abcdefgh'[P.ep&7]+(8-(P.ep>>3)):'-';return rows.join('/')+' '+(P.w?'w':'b')+' '+(P.c||'-')+' '+ep+' '+(P.hm||0)+' '+(Math.floor((G.ply||0)/2)+1)}
+function uciMove(P,uci){if(!uci||uci.length<4)return null;const ix=s=>((8-Number(s[1]))*8)+'abcdefgh'.indexOf(s[0]),f=ix(uci.slice(0,2)),t=ix(uci.slice(2,4)),pr=uci[4]||0;return lg(P).find(m=>m[0]===f&&m[1]===t&&(m[2]||0)===pr)||null}
+function startStockfish(done){if(sfFailed){done(null);return}sfPending=done;if(sfReady){const fn=sfPending;sfPending=null;fn();return}if(sfWorker)return;try{sfWorker=new Worker(SF_URL);sfWorker.onmessage=e=>{const line=String(e.data||'').trim();if(line==='uciok'){sfWorker.postMessage('setoption name Skill Level value 20');sfWorker.postMessage('setoption name UCI_LimitStrength value false');sfWorker.postMessage('setoption name Threads value 1');sfWorker.postMessage('setoption name Hash value 64');sfWorker.postMessage('isready')}else if(line==='readyok'){sfReady=true;if(sfPending){const fn=sfPending;sfPending=null;fn()}}else if(line.startsWith('bestmove ')){const u=line.split(/\s+/)[1];const cb=sfOnBest;sfOnBest=null;if(cb)cb(uciMove(G.P,u))}};sfWorker.onerror=()=>{sfFailed=true;sfReady=false;try{sfWorker.terminate()}catch(e){}sfWorker=null;const cb=sfOnBest;sfOnBest=null;if(cb)cb(null);else if(sfPending){const fn=sfPending;sfPending=null;fn()}};sfWorker.postMessage('uci')}catch(e){sfFailed=true;done(null)}}
+function stockfishPick(P,done){startStockfish(()=>{if(!sfWorker){done(null);return}sfOnBest=done;sfWorker.postMessage('position fen '+fenOf(P));sfWorker.postMessage('go movetime 5000')})}
 const SQ0='rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR';
-let G;function newG(){G={P:{b:SQ0.split(''),w:true,c:'KQkq',ep:-1,hm:0},sel:-1,over:0,last:null,pm:null,h:{},msg:'دورك — الأبيض معاك ♟️'};rec()}
+let G;function newG(){G={P:{b:SQ0.split(''),w:true,c:'KQkq',ep:-1,hm:0},ply:0,sel:-1,over:0,last:null,pm:null,h:{},msg:'دورك — الأبيض معاك ♟️'};rec()}
 const key=P=>P.b.join('')+(P.w?1:0)+P.c+P.ep;
 function rec(){const k=key(G.P);return G.h[k]=(G.h[k]||0)+1}
 function insuf(b){const o=b.filter(p=>p!='.'&&p.toLowerCase()!='k');return o.length==0||(o.length==1&&'nb'.includes(o[0].toLowerCase()))}
@@ -375,14 +383,14 @@ else if(insuf(P.b)){G.over=1;G.msg='تعادل — مفيش قطع كفاية ل
 else if(P.hm>=100){G.over=1;G.msg='تعادل — قاعدة الخمسين حركة 🤝'}
 else if(rp>=3){G.over=1;G.msg='تعادل — تكرار نفس الوضع 3 مرات 🤝'}
 else G.msg=c?(P.w?'كش! احمي الملك 😱':'كش على الروبوتة 😈'):(P.w?'دورك ♟️':'الروبوتة بتفكر… ☕')}
-function play(m){G.P=ap(G.P,m);G.sel=-1;G.pm=null;G.last=[m[0],m[1]];fin();render();if(!G.over&&!G.P.w)setTimeout(aiMove,350)}
-function aiMove(){const m=pick(G.P);if(!m)return;G.P=ap(G.P,m);G.last=[m[0],m[1]];fin();render()}
+function play(m){G.P=ap(G.P,m);G.ply++;G.sel=-1;G.pm=null;G.last=[m[0],m[1]];fin();render();if(!G.over&&!G.P.w)setTimeout(aiMove,250)}
+function aiMove(){if(G.over||G.P.w)return;G.msg='Stockfish 19 بيفكر بأقصى قوة… ♟️';render();const pos=G.P;stockfishPick(pos,m=>{if(G.over||G.P!==pos)return;const best=m||pick(pos);if(!best)return;G.P=ap(pos,best);G.ply++;G.last=[best[0],best[1]];fin();render()})}
 function chessClick(i){if(G.over||!G.P.w||G.pm)return;const p=G.P.b[i];
 if(G.sel>=0){const ms=lg(G.P).filter(m=>m[0]==G.sel&&m[1]==i);if(ms.length==1){play(ms[0]);return}if(ms.length>1){G.pm=ms;render();return}}
 G.sel=isW(p)?i:-1;render()}
 function chessPromo(q){const m=G.pm&&G.pm.find(x=>x[2]==q);if(m)play(m)}
 function chess(){const P=G.P,hl=G.sel>=0?lg(P).filter(m=>m[0]==G.sel).map(m=>m[1]):[],kc=chk(P.b,P.w)?P.b.indexOf(P.w?'K':'k'):-1;
-return `<div class="pn"><div class="lt">♟ شطرنج وقت الراحة</div><div class="msg">${G.msg}</div><div class="bd">${P.b.map((p,i)=>`<div class="sq${((i>>3)+(i&7))&1?' d':''}${G.sel==i?' s':''}${hl.includes(i)?' h':''}${G.last&&(G.last[0]==i||G.last[1]==i)?' l':''}${kc==i?' k':''}" data-act="sq" data-i="${i}">${p=='.'?'':`<span class="${isW(p)?'pw':'pb'}">${GL[p.toLowerCase()]}</span>`}</div>`).join('')}</div>${G.pm?`<div class="msg">اختار القطعة اللي هيتحول لها البيدق:</div><div class="bt">${['q','r','b','n'].map(q=>`<button data-act="pq" data-q="${q}" style="font-size:26px">${GL[q]}</button>`).join('')}</div>`:''}<div class="bt"><button data-act="cn">🔄 لعبة جديدة</button></div></div>`}
+return `<div class="pn"><div class="lt">♟ شطرنج وقت الراحة · أقصى مستوى (Stockfish 19)</div><div class="msg">${G.msg}</div><div class="bd">${P.b.map((p,i)=>`<div class="sq${((i>>3)+(i&7))&1?' d':''}${G.sel==i?' s':''}${hl.includes(i)?' h':''}${G.last&&(G.last[0]==i||G.last[1]==i)?' l':''}${kc==i?' k':''}" data-act="sq" data-i="${i}">${p=='.'?'':`<span class="${isW(p)?'pw':'pb'}">${GL[p.toLowerCase()]}</span>`}</div>`).join('')}</div>${G.pm?`<div class="msg">اختار القطعة اللي هيتحول لها البيدق:</div><div class="bt">${['q','r','b','n'].map(q=>`<button data-act="pq" data-q="${q}" style="font-size:26px">${GL[q]}</button>`).join('')}</div>`:''}<div class="bt"><button data-act="cn">🔄 لعبة جديدة</button></div></div>`}
 newG();
 const NI={m:'<svg class="i" viewBox="0 0 24 24"><path d="M16 20v-1a4 4 0 00-4-4H8a4 4 0 00-4 4v1M10 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M20 20v-1a4 4 0 00-3-3.9M15 4.2a3.5 3.5 0 010 6.6"/></svg>',t:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>',c:'<svg class="i" viewBox="0 0 24 24"><path d="M4 5a3 3 0 013-3h13v17H7a3 3 0 00-3 3zM4 19V5"/></svg>',x:'<svg class="i" viewBox="0 0 24 24"><path d="M7 21h10M8 17h8l-1-6 2-2V5h-3v2h-1V4h-2v3h-1V5H7v4l2 2z"/></svg>',s:'<svg class="i" viewBox="0 0 24 24"><path d="M5 21V11M12 21V4M19 21v-7"/></svg>'};
 function render(){const T2={t:'المذاكرة',c:'المواد',m:'المجتمعات',x:'الشطرنج',s:'تقدّمي'};if(!T2[S.tab]&&!(S.tab=='a'&&isAdm()))S.tab='c';
