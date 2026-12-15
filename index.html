@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#102D24"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ذاكر يا جدع"><link rel="manifest" id="mf">
+<meta name="theme-color" content="#1f5a3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ذاكر يا جدع"><link rel="manifest" id="mf">
 <link rel="apple-touch-icon" id="ai"><title>ذاكر يا جدع</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -154,118 +154,6 @@ header h1{background:color-mix(in srgb,var(--cd) 90%,transparent);border-radius:
 .lr2{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--bd)}
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--c2);padding:8px;border-radius:10px;max-height:260px;overflow:auto}
 .dsl{color:#ffffffaa;font-size:12px;line-height:1.7;margin:10px 0 0}
-
-/* ===== Deep Forest Green & Warm Cream palette: visual styling only ===== */
-:root{
-  --bg:#102D24 !important;
-  --cd:#1B3B30 !important;
-  --c2:#294B3D !important;
-  --tx:#F4F0E6 !important;
-  --mu:#C2CBBE !important;
-  --ac:#C7D8B8 !important;
-  --at:#102D24 !important;
-  --ac2:#E5E8D5 !important;
-  --ok:#B8CDAA !important;
-  --bd:#426151 !important;
-  color-scheme:dark !important;
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#102D24 !important;--cd:#1B3B30 !important;--c2:#294B3D !important;
-    --tx:#F4F0E6 !important;--mu:#C2CBBE !important;--ac:#C7D8B8 !important;
-    --at:#102D24 !important;--ac2:#E5E8D5 !important;--ok:#B8CDAA !important;
-    --bd:#426151 !important;color-scheme:dark !important;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#102D24 !important;--cd:#1B3B30 !important;--c2:#294B3D !important;
-  --tx:#F4F0E6 !important;--mu:#C2CBBE !important;--ac:#C7D8B8 !important;
-  --at:#102D24 !important;--ac2:#E5E8D5 !important;--ok:#B8CDAA !important;
-  --bd:#426151 !important;color-scheme:dark !important;
-}
-/* Match the opening screen and controls to deep green with warm cream. */
-#sp{
-  background:radial-gradient(circle at 50% 30%,#24523E,#102D24 72%) !important;
-  color:#F4F0E6 !important;
-}
-#sp h2{color:#E5E8D5 !important;text-shadow:0 2px 14px rgba(199,216,184,.18) !important}
-#sp button,#sp .lg>button{
-  background:#DCE6CC !important;color:#17392B !important;
-}
-#sp .lr button:last-child{background:#294B3D !important;color:#F4F0E6 !important}
-#sp .lg input{background:#1B3B30 !important;color:#F4F0E6 !important;border-color:#426151 !important}
-#sp .lg input::placeholder{color:#C2CBBE !important}
-#sp .sw{color:#D4DDCF !important}
-#sp .sw a,#sp #lm{color:#DCE6CC !important}
-.dial{background:conic-gradient(#C7D8B8 0 72%,#C7D8B833 0) !important}
-.dial::before{background:#17392B !important}
-#sp h2{font-family:Cairo,system-ui,sans-serif !important}
-#sp button{font-family:Cairo,system-ui,sans-serif !important}
-
-
-/* ===== Premium forest-green identity & launch motion ===== */
-:root{
-  --brand-deep:#103d2b;
-  --brand-mid:#1d6544;
-  --brand-glow:#8fd9ad;
-}
-header h1{
-  background:linear-gradient(135deg,rgba(255,253,246,.88),rgba(230,235,221,.72)) !important;
-  border:1px solid rgba(29,101,68,.12);
-  box-shadow:0 8px 28px rgba(16,61,43,.08),inset 0 1px 0 rgba(255,255,255,.8);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  padding:8px 12px 12px;
-}
-header h1 span.glow{
-  background:linear-gradient(115deg,#0b3525 0%,#176442 28%,#65b987 52%,#176442 76%,#0b3525 100%) 0 0/220% 100% !important;
-  -webkit-background-clip:text !important;
-  background-clip:text !important;
-  color:transparent !important;
-  filter:drop-shadow(0 2px 2px rgba(8,48,31,.22)) drop-shadow(0 7px 18px rgba(23,100,66,.28)) drop-shadow(0 0 28px rgba(93,190,132,.2)) !important;
-  font-weight:800;
-}
-header h1::after{
-  background:linear-gradient(90deg,#0d3b29,#62b783,#0d3b29);
-  box-shadow:0 0 14px rgba(75,165,111,.35);
-}
-#sp{
-  background:
-    radial-gradient(ellipse at 50% 22%,rgba(104,190,137,.34),transparent 43%),
-    radial-gradient(ellipse at 12% 88%,rgba(45,119,79,.26),transparent 38%),
-    linear-gradient(145deg,#092d20,#10452f 52%,#09271d) !important;
-  color:#f4fff7 !important;
-  opacity:1;
-  transition:opacity .42s ease, transform .42s ease, filter .42s ease;
-}
-#sp h2{
-  color:#e5ffed !important;
-  font-size:clamp(30px,8vw,42px) !important;
-  letter-spacing:.2px;
-  text-shadow:0 4px 24px rgba(117,222,157,.25) !important;
-}
-#sp .dial{
-  background:conic-gradient(#9be5b5 0 72%,rgba(255,255,255,.16) 0) !important;
-  box-shadow:0 0 55px rgba(100,205,142,.18);
-}
-#sp .dial::before{background:#123b2a !important}
-#sp button{
-  background:linear-gradient(135deg,#c4f3d2,#78c997) !important;
-  color:#103d2b !important;
-  box-shadow:0 10px 30px rgba(0,0,0,.2),0 0 24px rgba(133,224,164,.18);
-  transition:transform .2s ease,box-shadow .2s ease;
-}
-#sp button:active{transform:scale(.96)}
-#sp.sp-exit{opacity:0;transform:scale(1.025);filter:blur(8px);pointer-events:none}
-#app{animation:appReveal .55s cubic-bezier(.2,.75,.25,1) both}
-@keyframes appReveal{
-  from{opacity:0;transform:translateY(12px) scale(.99);filter:blur(3px)}
-  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
-}
-@media(prefers-reduced-motion:reduce){
-  #app{animation:none}
-  #sp{transition:none}
-}
 
 </style></head><body>
 <header><h1><span class="glow">ذاكر يا جدع</span></h1><div class="tools"><button data-act="pip" data-v="k"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>مهام عائمة</span></button><button data-act="ins"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span>تثبيت كتطبيق</span></button><button data-act="chr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>الشخصية</span></button><button data-act="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg><span>المظهر</span></button></div><div id="acc"></div></header>
@@ -552,7 +440,7 @@ const lmsg=t=>{const e=$('#lm');if(e)e.textContent=t};
 function spStart(nt){const a=$('#spa');if(sessionStorage.getItem('skip')){sessionStorage.removeItem('skip');$('#sp').remove();return}if(!a)return;a.innerHTML=(nt?'<p class="dsl" style="color:#ffd98a;font-size:14px">⚠️ تسجيل الدخول مش شغّال هنا. افتحي التطبيق من لينك GitHub في المتصفح (ومعاكي نت)، مش من الملف مباشرة.</p>':'')+'<button id="spb">ابدأ المذاكرة</button>';$('#spb').onclick=()=>{const splash=$('#sp');splash.classList.add('sp-exit');setTimeout(()=>splash.remove(),440)}}
 let lnew=0;
 function spLogin(){const a=$('#spa');if(!a)return;
-a.innerHTML='<div class="lg"><input id="lu" dir="ltr" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="none" autocomplete="username"><input id="lp" dir="ltr" type="password" placeholder="كلمة السر"><p id="lm"></p><button id="li"></button><div class="sw"><span id="lt"></span> <a id="ls" href="#"></a></div><p class="dsl">بالتسجيل: اسمك وسكورك بيظهروا في المجتمعات، وصاحبة التطبيق تقدر تشوف بيانات مذاكرتك. باقي المستخدمين مش بيشوفوها.</p></div>';
+a.innerHTML='<div class="lg"><input id="lu" dir="ltr" placeholder="اسم المستخدم (إنجليزي)" autocapitalize="none" autocomplete="username"><input id="lp" dir="ltr" type="password" placeholder="كلمة السر"><p id="lm"></p><button id="li"></button><div class="sw"><span id="lt"></span> <a id="ls" href="#"></a></div></div>';
 const set=()=>{$('#li').textContent=lnew?'إنشاء الحساب':'تسجيل الدخول';$('#lt').textContent=lnew?'عندك حساب؟':'معندكش حساب؟';$('#ls').textContent=lnew?'سجّل دخول':'سجّل حساب جديد';$('#lp').autocomplete=lnew?'new-password':'current-password';lmsg('')};
 set();$('#li').onclick=()=>doAuth(lnew);$('#ls').onclick=e=>{e.preventDefault();lnew=lnew?0:1;set()};
 a.onkeydown=e=>{if(e.key=='Enter')doAuth(lnew)}}
