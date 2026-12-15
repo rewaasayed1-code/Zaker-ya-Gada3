@@ -242,6 +242,22 @@ header .tools button .i{width:18px;height:18px}
 .fst{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px;margin-bottom:10px;border-radius:18px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--at)}
 .fst .cr{font-weight:800;font-size:15px}.fst b{font-size:18px}.fst .av{border:3px solid var(--at)}
 nav button{padding-inline:2px}nav button span{font-size:11px}
+</style><style>
+header h1{position:relative;isolation:isolate}
+header h1{background:linear-gradient(135deg,#2f5240 0%,#456b50 55%,#5f8a6c 100%) !important;border:1px solid rgba(255,255,255,.2);border-radius:22px !important;padding:18px 84px 14px !important;box-shadow:0 12px 32px rgba(47,82,64,.38),inset 0 1px 0 rgba(255,255,255,.2);overflow:hidden}
+header h1::before{content:"";position:absolute;z-index:-1;top:-45%;right:-12%;width:75%;height:160%;border-radius:50%;background:radial-gradient(closest-side,rgba(205,236,215,.38),transparent);filter:blur(10px);animation:hvr 4s ease-in-out infinite}
+header h1::after{content:"";display:block !important;position:absolute;top:11px;right:12px;width:16px !important;height:16px !important;margin:0 !important;background:none !important;border-top:2px solid rgba(255,255,255,.55);border-right:2px solid rgba(255,255,255,.55);border-radius:0 7px 0 0 !important}
+@keyframes hvr{50%{transform:scale(1.1) translateX(-4%);opacity:.65}}
+@media (prefers-reduced-motion:reduce){header h1::before{animation:none}}
+header h1 span.glow{font-size:clamp(22px,8vw,32px) !important;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom;background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:#f8f5e9 !important;-webkit-text-fill-color:#f8f5e9 !important;animation:none !important;filter:none !important}
+header h1 .hd{display:block;font-size:12px;font-weight:600;color:rgba(248,245,233,.8);margin-top:-4px}
+#tmo{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,10,9,.62);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);padding:20px}
+.tmc{background:linear-gradient(160deg,#294532,#1b2c22);color:#f4f6f3;border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:26px 22px 22px;text-align:center;max-width:340px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:12px;animation:tmin .35s ease}
+.tmi{width:72px;height:72px;border-radius:50%;margin:0 auto;display:grid;place-items:center;color:#d6f1de;border:2px solid #8fbf9f;background:rgba(143,191,159,.14)}
+.tmc b{font-size:22px;font-weight:800}.tmc p{margin:0;color:#b4cdbb;font-size:14px}
+.tmb{background:#a8d5b8;color:#14261c;border:0;font-weight:800;font-size:16px;padding:13px;border-radius:16px;margin-top:6px}
+.tmb:hover{background:#c0e6cd;color:#14261c}
+@keyframes tmin{from{transform:scale(.9);opacity:0}}
 </style></head><body>
 <header><h1><span class="glow">ذاكر يا جدع</span></h1><div class="tools"><button data-act="pip" data-v="k" title="مهام عائمة" aria-label="مهام عائمة"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>مهام عائمة</span></button><button data-act="ins" title="تثبيت كتطبيق" aria-label="تثبيت كتطبيق"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span>تثبيت كتطبيق</span></button><button data-act="chr" title="الشخصية" aria-label="الشخصية"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>الشخصية</span></button><button data-act="theme" title="المظهر" aria-label="المظهر"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg><span>المظهر</span></button></div><div id="acc"></div></header>
 <nav id="nav"></nav><div id="app"></div><div id="ft">مهندسين ملوك الجدعنه 👑<small>Under the supervision of Rewaa</small></div><div id="toast"></div><div id="sp"></div>
@@ -304,7 +320,7 @@ const wk=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i)
 const sol=Object.values(S.pr).reduce((a,b)=>a+b,0)+Object.values(S.pl).reduce((a,b)=>a+b,0);
 return `<div class="grid"><div class="k"><b>${mins(t)}</b><small>دقيقة النهارده</small></div><div class="k"><b>${st} 🔥</b><small>أيام متتالية</small></div><div class="k"><b>${(tot/3600).toFixed(1)}</b><small>ساعة إجمالي</small></div><div class="k"><b>${Math.round(all/(n||1))}%</b><small>تقدّم الخارطة</small></div><div class="k"><b>${sol}</b><small>مسألة محلولة</small></div></div>
 <div class="st"><b>آخر 7 أيام (دقائق)</b><div class="wk">${wk.map(w=>`<div><span>${w[1]}</span><i style="height:${w[1]/mx*80}px"></i>${w[0]}</div>`).join('')}</div></div>
-${isAdm()?adExtra():''}<div class="st"><b>💾 نقل البيانات بين الأجهزة</b><div class="add"><button data-act="exp">📋 انسخ بياناتي</button><button data-act="imp">📥 استيراد</button></div><textarea id="bk" placeholder="الصق هنا البيانات المنسوخة من جهاز تاني ثم اضغط استيراد"></textarea></div>`}
+${isAdm()?adExtra():''}`}
 const PV={p:100,n:320,b:330,r:500,q:900,k:20000},GL={k:'\u265A\uFE0E',q:'\u265B\uFE0E',r:'\u265C\uFE0E',b:'\u265D\uFE0E',n:'\u265E\uFE0E',p:'\u265F\uFE0E'};
 const DR={n:[[1,2],[2,1],[-1,2],[-2,1],[1,-2],[2,-1],[-1,-2],[-2,-1]],k:[[0,1],[1,0],[0,-1],[-1,0],[1,1],[1,-1],[-1,1],[-1,-1]],b:[[1,1],[1,-1],[-1,1],[-1,-1]],r:[[0,1],[1,0],[0,-1],[-1,0]]};DR.q=DR.k;
 const isW=p=>p!='.'&&p<'a';
@@ -431,7 +447,7 @@ function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='ar-EG';con
 function next(auto){const p=P()[T.ph];if(auto&&p[2]>=0&&lesson(S.act)){S.d[S.act]=(S.d[S.act]||0)|1<<p[2]}
 if(auto&&!LA){party()}
 if(T.ph<P().length-1){T.ph++;T.left=P()[T.ph][1]*60;T.end=Date.now()+T.left*1000;T.last=Date.now()}else{T.run=false;T.done=true;T.left=0}
-say();save();render()}
+say();save();render();if(T.done)tmDone(auto)}
 function tick(){if(!T.run)return;const n=Date.now(),el=Math.floor((n-T.last)/1000);if(el>0){T.last+=el*1000;if(P()[T.ph][2]!=-2){S.log[td()]=(S.log[td()]||0)+el}}
 T.left=Math.max(0,Math.ceil((T.end-n)/1000));if(++tc%20==0){say();save()}if(T.left<=0)next(true);else upd()}
 setInterval(tick,1000);
@@ -465,8 +481,6 @@ case'ck':S.ck[D.i]=!S.ck[D.i];break;
 case'sq':chessClick(+D.i);r=false;break;
 case'pq':chessPromo(D.q);r=false;break;
 case'cn':newG();break;
-case'exp':{const j=JSON.stringify(S);navigator.clipboard.writeText(j).then(()=>toast('اتنسخت ✅ الصقها في الجهاز التاني'),()=>{$('#bk').value=j;$('#bk').select();toast('انسخ النص يدويًا')});r=false;break}
-case'imp':{try{Object.assign(S,JSON.parse($('#bk').value));toast('اتستورد ✅')}catch(x){toast('البيانات مش صحيحة');r=false}break}
 case'lock':lockToggle();break;
 case'wics':wics();r=false;break;
 case'wnote':wnote();r=false;break;
@@ -596,7 +610,10 @@ function pcnt(n){let c=0;n=n|0;while(n){c+=n&1;n>>>=1}return c}
 function sc(){let st=0,sec=0;Object.values(S.d||{}).forEach(v=>st+=pcnt(v));Object.values(S.log||{}).forEach(v=>sec+=v);const tk=(S.tk||[]).filter(t=>t.d).length,m=Math.round(sec/60);return{p:st*5+tk*3+Math.floor(m/10),m,st,tk}}
 function av(im,n,sm){return /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(im||'')?`<img class="av${sm?' sm':''}" src="${im}" alt="">`:`<span class="av${sm?' sm':''}">${esc((n||'?').charAt(0).toUpperCase())}</span>`}
 function ppush(){if(!fuid)return;const s=sc();fdb.collection('pub').doc(fuid).set({n:uname(),p:s.p,m:s.m,im:S.photo||'',st:T.run?1:0,cl:S.cl||0,cw:S.cw||0,ts:Date.now()}).catch(()=>{})}
-function acct(){const a=$('#acc');if(!a)return;a.innerHTML=`<button id="pfb" data-ca="dop" aria-label="الملف الشخصي">${av(S.photo,uname(),1)}</button>`;if(!$('#dr')){const d=document.createElement('div');d.id='dr';document.body.appendChild(d)}}
+function ttl(){const e=document.querySelector('header h1 .glow'),n=uname();if(e){e.innerHTML='ذاكر يا <bdi>'+(n?esc(n):'جدع')+'</bdi>';const h=e.parentNode;let d=h.querySelector('.hd');if(!d){d=document.createElement('small');d.className='hd';h.appendChild(d)}try{d.textContent=new Date().toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(x){}}}
+function tmDone(a){if(!a||$('#tmo'))return;const n=uname()||'جدع',d=document.createElement('div');d.id='tmo';d.innerHTML=`<div class="tmc"><div class="tmi"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 2M5 3.5L2.5 6M19 3.5L21.5 6"/></svg></div><b>انتهى الوقت يا <bdi>${esc(n)}</bdi>!</b><p>ابدأ جلسة جديدة دلوقتي</p><button class="tmb" data-act="go" data-xa="tmx">ابدأ جلسة جديدة</button></div>`;d.onclick=e=>{if(e.target===d)d.remove()};document.body.appendChild(d)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-xa="tmx"]');if(b){const o=$('#tmo');if(o)o.remove()}});
+function acct(){ttl();const a=$('#acc');if(!a)return;a.innerHTML=`<button id="pfb" data-ca="dop" aria-label="الملف الشخصي">${av(S.photo,uname(),1)}</button>`;if(!$('#dr')){const d=document.createElement('div');d.id='dr';document.body.appendChild(d)}}
 function dclose(){const d=$('#dr');if(d){d.className='';d.innerHTML=''}}
 function dopen(){const s=sc(),n=uname(),d=$('#dr');d.className='on';d.innerHTML=`<div class="dsc" data-ca="dx"></div><aside class="dp"><button class="dxx" data-ca="dx">✕</button><label class="avb">${av(S.photo,n)}<input type="file" id="pi" accept="image/*" hidden><small>تغيير الصورة</small></label><h3 dir="ltr">@${esc(n)}</h3><div class="sg"><div><b>${s.p}</b><small>نقطة</small></div><div><b>${s.m}</b><small>دقيقة</small></div><div><b>${s.st}</b><small>خطوة درس</small></div></div><div class="pw"><b>🔑 كلمة السر</b><small>مشفّرة ومحدش بيشوفها، بس تقدر تغيّرها</small><input id="op" type="password" dir="ltr" placeholder="الحالية"><input id="np" type="password" dir="ltr" placeholder="الجديدة (6 أحرف+)"><button data-ca="pw">تغيير كلمة السر</button><p id="pm"></p></div>${isAdm()?'<button class="adb" data-ca="adm">🛡 لوحة الإدارة</button><button class="adb" data-ca="alg">📚 إضافة منهج الخوارزميات</button>':''}<button class="lo" data-ca="out">تسجيل الخروج</button><p class="dsl2">النقاط: 5 لكل خطوة درس، 3 لكل مهمة، ونقطة لكل 10 دقايق مذاكرة</p></aside>`;$('#pi').onchange=e=>dphoto(e.target.files[0])}
 function dphoto(f){if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(i.width,i.height);x.drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,128,128);S.photo=c.toDataURL('image/jpeg',.7);save();acct();dopen()};i.src=r.result};r.readAsDataURL(f)}
