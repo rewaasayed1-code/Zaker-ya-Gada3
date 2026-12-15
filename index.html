@@ -230,9 +230,37 @@ header h1 span.glow{background-image:linear-gradient(115deg,#456b50 0%,#789b80 5
 a,.ch em,.k b{color:var(--ac2) !important}
 #toast{background:var(--tx) !important;color:var(--cd) !important}
 
+
+/* ===== هيدر ترحيب: العنوان فوق الكارت ===== */
+header h1.hb{--h1:color-mix(in srgb,var(--ac) 78%,#102016);--h2:var(--ac2);--h3:#e9f1da;position:relative;overflow:hidden;padding:14px 14px 14px !important;border-radius:22px;color:var(--at) !important;border:1px solid color-mix(in srgb,var(--h3) 35%,transparent);
+background:radial-gradient(120% 90% at 85% 0%,color-mix(in srgb,var(--h3) 38%,transparent),transparent 60%),linear-gradient(145deg,var(--h1),var(--h2)) !important;box-shadow:0 10px 28px -14px var(--h1)}
+header h1.hb::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;
+background-image:radial-gradient(1.4px 1.4px at 12% 22%,#fff,transparent 60%),radial-gradient(1px 1px at 28% 68%,#fff,transparent 60%),radial-gradient(1.6px 1.6px at 44% 30%,#fff,transparent 60%),radial-gradient(1px 1px at 61% 78%,#fff,transparent 60%),radial-gradient(1.4px 1.4px at 74% 18%,#fff,transparent 60%),radial-gradient(1px 1px at 88% 56%,#fff,transparent 60%),radial-gradient(1.2px 1.2px at 52% 52%,#fff,transparent 60%),radial-gradient(1px 1px at 8% 84%,#fff,transparent 60%);
+animation:tw 4s ease-in-out infinite}
+header h1.hb::after{content:"";display:block;position:absolute;left:10px;top:10px;width:22px;height:22px;margin:0;background:none;border-left:2px solid color-mix(in srgb,var(--h3) 70%,transparent);border-top:2px solid color-mix(in srgb,var(--h3) 70%,transparent);border-radius:8px 0 0 0;pointer-events:none}
+@keyframes tw{50%{opacity:.45}}
+header h1.hb>*{position:relative;z-index:1}
+header h1.hb span.glow{background:none !important;-webkit-background-clip:border-box !important;background-clip:border-box !important;color:var(--at) !important;-webkit-text-fill-color:var(--at);filter:none !important;animation:none;font-size:34px;line-height:1.5;text-shadow:0 2px 14px rgba(0,0,0,.28)}
+.hg{font-size:18px;font-weight:800;line-height:1.4;margin-top:2px}
+.hg b{color:var(--h3);font-weight:800;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.hr{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;font-size:12.5px;font-weight:700}
+.hr span{color:var(--at) !important}
+.hr>span{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:20px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.hr i{font-style:normal;font-family:ui-monospace,Consolas,monospace;direction:ltr;display:inline-block}
+@media (prefers-reduced-motion:reduce){header h1.hb::before{animation:none}}
 </style></head><body>
-<header><h1><span class="glow">ذاكر يا جدع</span></h1><div class="tools"><button data-act="pip" data-v="k"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>مهام عائمة</span></button><button data-act="ins"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span>تثبيت كتطبيق</span></button><button data-act="chr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>الشخصية</span></button><button data-act="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg><span>المظهر</span></button></div><div id="acc"></div></header>
+<header><h1 class="hb"><span class="glow">ذاكر يا جدع</span><div class="hg">نورت يا <b id="hrn">جدع</b></div><div class="hr"><span id="hrd"></span><span><span id="hrp"></span> <i id="hrt"></i></span></div></h1><div class="tools"><button data-act="pip" data-v="k"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>مهام عائمة</span></button><button data-act="ins"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span>تثبيت كتطبيق</span></button><button data-act="chr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>الشخصية</span></button><button data-act="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg><span>المظهر</span></button></div><div id="acc"></div></header>
 <nav id="nav"></nav><div id="app"></div><div id="ft">مهندسين ملوك الجدعنه 👑<small>Under the supervision of Rewaa</small></div><div id="toast"></div><div id="sp"></div>
+<script>
+function heroParts(){const d=new Date(),h=d.getHours(),p=h<5?'الليل':h<7?'الفجر':h<12?'الصباح':h<15?'الضهر':h<18?'العصر':h<20?'المغرب':'الليل';
+const tm=d.toLocaleTimeString('ar-EG-u-nu-latn',{hour:'numeric',minute:'2-digit',hour12:true});
+const dt=d.toLocaleDateString('ar-EG-u-nu-latn',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+return{p,tm,dt}}
+function heroUpd(){const x=heroParts(),n=(typeof uname=='function'?uname():''),a=(i,v)=>{const e=document.getElementById(i);if(e&&e.textContent!==v)e.textContent=v};
+a('hrn',n||'جدع');a('hrd','📅 '+x.dt);a('hrp','🕒 '+x.p);a('hrt',x.tm)}
+setInterval(heroUpd,15000);setTimeout(heroUpd,1200);setTimeout(heroUpd,3500);
+</script>
+<script>document.addEventListener("DOMContentLoaded",heroUpd)</script>
 <div id="ins" class="ov"><div class="pn"><b>📲 تثبيت التطبيق على الموبايل</b><div id="inb"></div><div class="bt"><button data-act="insx">تمام</button></div></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
@@ -537,7 +565,7 @@ function pcnt(n){let c=0;n=n|0;while(n){c+=n&1;n>>>=1}return c}
 function sc(){let st=0,sec=0;Object.values(S.d||{}).forEach(v=>st+=pcnt(v));Object.values(S.log||{}).forEach(v=>sec+=v);const tk=(S.tk||[]).filter(t=>t.d).length,m=Math.round(sec/60);return{p:st*5+tk*3+Math.floor(m/10),m,st,tk}}
 function av(im,n,sm){return /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(im||'')?`<img class="av${sm?' sm':''}" src="${im}" alt="">`:`<span class="av${sm?' sm':''}">${esc((n||'?').charAt(0).toUpperCase())}</span>`}
 function ppush(){if(!fuid)return;const s=sc();fdb.collection('pub').doc(fuid).set({n:uname(),p:s.p,m:s.m,im:S.photo||'',st:T.run?1:0,ts:Date.now()}).catch(()=>{})}
-function acct(){const a=$('#acc');if(!a)return;a.innerHTML=`<button id="pfb" data-ca="dop" aria-label="الملف الشخصي">${av(S.photo,uname(),1)}</button>`;if(!$('#dr')){const d=document.createElement('div');d.id='dr';document.body.appendChild(d)}}
+function acct(){const a=$('#acc');if(!a)return;window.heroUpd&&heroUpd();a.innerHTML=`<button id="pfb" data-ca="dop" aria-label="الملف الشخصي">${av(S.photo,uname(),1)}</button>`;if(!$('#dr')){const d=document.createElement('div');d.id='dr';document.body.appendChild(d)}}
 function dclose(){const d=$('#dr');if(d){d.className='';d.innerHTML=''}}
 function dopen(){const s=sc(),n=uname(),d=$('#dr');d.className='on';d.innerHTML=`<div class="dsc" data-ca="dx"></div><aside class="dp"><button class="dxx" data-ca="dx">✕</button><label class="avb">${av(S.photo,n)}<input type="file" id="pi" accept="image/*" hidden><small>تغيير الصورة</small></label><h3 dir="ltr">@${esc(n)}</h3><div class="sg"><div><b>${s.p}</b><small>نقطة</small></div><div><b>${s.m}</b><small>دقيقة</small></div><div><b>${s.st}</b><small>خطوة درس</small></div></div><div class="pw"><b>🔑 كلمة السر</b><small>مشفّرة ومحدش بيشوفها، بس تقدر تغيّرها</small><input id="op" type="password" dir="ltr" placeholder="الحالية"><input id="np" type="password" dir="ltr" placeholder="الجديدة (6 أحرف+)"><button data-ca="pw">تغيير كلمة السر</button><p id="pm"></p></div>${isAdm()?'<button class="adb" data-ca="adm">🛡 لوحة الإدارة</button>':''}<button class="lo" data-ca="out">تسجيل الخروج</button><p class="dsl2">النقاط: 5 لكل خطوة درس، 3 لكل مهمة، ونقطة لكل 10 دقايق مذاكرة</p></aside>`;$('#pi').onchange=e=>dphoto(e.target.files[0])}
 function dphoto(f){if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),m=Math.min(i.width,i.height);x.drawImage(i,(i.width-m)/2,(i.height-m)/2,m,m,0,0,128,128);S.photo=c.toDataURL('image/jpeg',.7);save();acct();dopen()};i.src=r.result};r.readAsDataURL(f)}
