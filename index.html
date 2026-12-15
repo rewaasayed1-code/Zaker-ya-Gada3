@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1f5a3a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ذاكر يا جدع"><link rel="manifest" id="mf">
+<meta name="theme-color" content="#456b50"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="ذاكر يا جدع"><link rel="manifest" id="mf">
 <link rel="apple-touch-icon" id="ai"><title>ذاكر يا جدع</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
@@ -165,6 +165,70 @@ header h1{background:color-mix(in srgb,var(--cd) 90%,transparent);border-radius:
 .lr2{display:flex;justify-content:space-between;padding:6px 2px;border-bottom:1px solid var(--bd)}
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;background:var(--c2);padding:8px;border-radius:10px;max-height:260px;overflow:auto}
 .dsl{color:#ffffffaa;font-size:12px;line-height:1.7;margin:10px 0 0}
+
+
+/* Login / welcome screen: sage + cream palette */
+#sp{background:radial-gradient(circle at 50% 28%,#e8eddf 0%,#d5e1d1 48%,#b9cdbb 100%) !important;color:#203b2c !important}
+#sp h2{color:#234b35 !important;text-shadow:none !important}
+#sp .dial{background:conic-gradient(#668f75 0 72%,#a9c0ad 0) !important}
+#sp .dial::before{background:#f7f4e8 !important;border:5px solid #dce6d8}
+#sp .std{filter:none}
+#sp .std path[stroke="#789b80"]{stroke:#789b80 !important}
+#sp .lg{width:100%;max-width:430px;display:flex;flex-direction:column;gap:12px;margin:12px 0 8px;padding:0 4px}
+#sp .lg input{width:100%;flex:auto;min-height:54px;padding:12px 16px;border:1px solid #a9bea9;border-radius:15px;background:#f8f6ec !important;color:#203b2c !important;box-shadow:0 3px 12px rgba(44,75,52,.08);text-align:right}
+#sp .lg input::placeholder{color:#788a79;opacity:1}
+#sp .lg #lm{margin:0;color:#8b4b3e;font-size:13px;min-height:0}
+#sp .lg #li{margin:0 auto 4px !important;background:#315f43 !important;color:#fffaf0 !important;border:0 !important;border-radius:28px;padding:13px 38px;min-width:190px;box-shadow:0 5px 14px rgba(38,75,49,.18)}
+#sp .lg .sw{color:#526d59;font-size:13px}
+#sp .lg .sw a{color:#315f43;text-decoration:underline}
+#sp #spb{background:#315f43 !important;color:#fffaf0 !important}
+
+
+/* Full application theme: Sage Green + Cream */
+:root,
+:root[data-theme="dark"],
+:root[data-theme="light"]{
+  --bg:#e8ede1 !important;
+  --cd:#f8f5e9 !important;
+  --c2:#dce6d8 !important;
+  --tx:#263b2d !important;
+  --mu:#718271 !important;
+  --ac:#456b50 !important;
+  --at:#fffaf0 !important;
+  --ac2:#789b80 !important;
+  --ok:#456b50 !important;
+  --bd:#ccd8c9 !important;
+  color-scheme:light !important;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#e8ede1 !important;--cd:#f8f5e9 !important;--c2:#dce6d8 !important;
+  --tx:#263b2d !important;--mu:#718271 !important;--ac:#456b50 !important;
+  --at:#fffaf0 !important;--ac2:#789b80 !important;--ok:#456b50 !important;
+  --bd:#ccd8c9 !important;color-scheme:light !important;
+}}
+body{background:var(--bg) !important;color:var(--tx) !important}
+header,nav,.pn,.cc,.st,.tools button,.k,.msg,.pw,.sg>div,.mg,pre,textarea,
+#dr .dp,.ov .pn{background-color:var(--cd) !important;color:var(--tx) !important;border-color:var(--bd) !important}
+button,input,select,textarea{border-color:var(--bd) !important}
+button{background:var(--c2) !important;color:var(--tx) !important}
+button:hover{background:var(--c2) !important;color:var(--tx) !important;border-color:var(--ac) !important}
+.big,.go,.chip.on,nav button.on,nav .on,.modes .on,.mg.me,#sp .lg #li,#sp #spb{
+ background:var(--ac) !important;color:var(--at) !important;border-color:var(--ac) !important}
+header h1{background:var(--cd) !important}
+header h1 span.glow{background-image:linear-gradient(115deg,#456b50 0%,#789b80 50%,#456b50 100%) !important;-webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;filter:none !important}
+#sp{background:radial-gradient(circle at 50% 28%,#f8f5e9 0%,#e8ede1 52%,#cbd9c9 100%) !important;color:#263b2d !important}
+#sp h2{color:#456b50 !important}
+#sp .dial{background:conic-gradient(#789b80 0 72%,#ccd8c9 0) !important}
+#sp .dial::before{background:#f8f5e9 !important;border-color:#dce6d8 !important}
+#sp .lg input{background:#fffaf0 !important;color:#263b2d !important;border-color:#ccd8c9 !important}
+#sp .lg input::placeholder{color:#718271 !important}
+#sp .lg .sw,#sp .lg .sw a{color:#456b50 !important}
+#sp .lg #lm{color:#8b6258 !important}
+#sp #spb{background:#456b50 !important;color:#fffaf0 !important}
+.bar,.lr:nth-child(odd),.cmr.me{background:var(--c2) !important}
+.bar i{background:linear-gradient(90deg,#456b50,#789b80) !important}
+a,.ch em,.k b{color:var(--ac2) !important}
+#toast{background:var(--tx) !important;color:var(--cd) !important}
 
 </style></head><body>
 <header><h1><span class="glow">ذاكر يا جدع</span></h1><div class="tools"><button data-act="pip" data-v="k"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12l3 3 5-6"/></svg><span>مهام عائمة</span></button><button data-act="ins"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></svg><span>تثبيت كتطبيق</span></button><button data-act="chr"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></svg><span>الشخصية</span></button><button data-act="theme"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 010 18z" fill="currentColor"/></svg><span>المظهر</span></button></div><div id="acc"></div></header>
@@ -441,7 +505,7 @@ $('#app').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedT
 if(Math.abs(dx)<70||Math.abs(dx)<2*Math.abs(dy))return;const v=TB[TB.indexOf(S.tab)+(dx>0?1:-1)];if(v)go(v)},{passive:true});
 document.addEventListener('click',onc);document.addEventListener('keydown',onk);
 restore();sync();render();pwa();
-$('#sp').innerHTML='<h2>ذاكر يا جدع</h2><div class="dial">'+bot('work')+'</div><svg class="std" viewBox="0 0 360 140" role="img" aria-label="طلاب بيذاكروا"><g transform="translate(70 0)"><path d="M-24 40q-6-34 24-34t24 34z" fill="#3b2a22"/><path d="M-30 112q0-48 30-48t30 48z" fill="#e0685e"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#3b2a22"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#9db2ff" stroke-width="2"/></g><g transform="translate(180 0)"><path d="M-30 112q0-48 30-48t30 48z" fill="#4fa38a"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#1f1c1b"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#9db2ff" stroke-width="2"/></g><g transform="translate(290 0)"><path d="M-24 40q-6-34 24-34t24 34z" fill="#5a3624"/><path d="M-30 112q0-48 30-48t30 48z" fill="#e3a93b"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#5a3624"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#9db2ff" stroke-width="2"/></g><rect x="10" y="110" width="340" height="10" rx="5" fill="#c99b6b"/><path d="M35 120v18M325 120v18" stroke="#c99b6b" stroke-width="8"/></svg><div id="spa"></div>';
+$('#sp').innerHTML='<h2>ذاكر يا جدع</h2><div class="dial">'+bot('work')+'</div><svg class="std" viewBox="0 0 360 140" role="img" aria-label="طلاب بيذاكروا"><g transform="translate(70 0)"><path d="M-24 40q-6-34 24-34t24 34z" fill="#3b2a22"/><path d="M-30 112q0-48 30-48t30 48z" fill="#e0685e"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#3b2a22"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#789b80" stroke-width="2"/></g><g transform="translate(180 0)"><path d="M-30 112q0-48 30-48t30 48z" fill="#4fa38a"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#1f1c1b"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#789b80" stroke-width="2"/></g><g transform="translate(290 0)"><path d="M-24 40q-6-34 24-34t24 34z" fill="#5a3624"/><path d="M-30 112q0-48 30-48t30 48z" fill="#e3a93b"/><circle cx="0" cy="40" r="20" fill="#f2c9a0"/><path d="M-21 39q0-25 21-24t21 24q-20-3-28-13q-4 9-14 13z" fill="#5a3624"/><path d="M-10 45q3 3 6 0M4 45q3 3 6 0" stroke="#1b2333" stroke-width="2" fill="none"/><path d="M-27 108l27-9 27 9v-20l-27 8-27-8z" fill="#fff" stroke="#789b80" stroke-width="2"/></g><rect x="10" y="110" width="340" height="10" rx="5" fill="#c99b6b"/><path d="M35 120v18M325 120v18" stroke="#c99b6b" stroke-width="8"/></svg><div id="spa"></div>';
 
 /* ===== تسجيل الدخول وحفظ البيانات (Firebase) ===== */
 const FB={apiKey:"AIzaSyAH0IyUTvt8iPUJ_DHrNcPbJzmm0mTED7M",authDomain:"zaker-ya-gada3.firebaseapp.com",projectId:"zaker-ya-gada3",appId:"1:895130922707:web:2e54d1ba03d79728b32e26"}; // ← الصق بيانات مشروعك هنا
